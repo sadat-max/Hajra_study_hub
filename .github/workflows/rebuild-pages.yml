@@ -1,0 +1,17 @@
+# Pushes made by automated tools don't always start a GitHub Pages build.
+# This asks GitHub to rebuild the site from main after every push.
+name: Rebuild GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  pages: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

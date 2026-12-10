@@ -9,6 +9,7 @@ Live site: https://sadat-max.github.io/Hajra_study_hub/
 | Subject | Page |
 |---|---|
 | ChE356: Electrochemistry & Corrosion | [`che356/`](https://sadat-max.github.io/Hajra_study_hub/che356/) |
+| Education Statistics & Data Analysis | [`edstats/`](https://sadat-max.github.io/Hajra_study_hub/edstats/) |
 
 ## Adding a subject
 

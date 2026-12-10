@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Education Statistics Revision</title>
+<meta name="description" content="Revision kit for Education Statistics and Data Analysis: review, MCQ practice, worked solutions and a mock test.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Same study-kit design system as ChE356, with seven chapter colours and warm off-white section fills. */
+:root{color-scheme:light;--bg:#fff;--soft:#faf6ef;--ink:#1e293b;--mute:#5b6777;--line:#e5e9f0;--pri:#1e3a5f;--on:#fff;
+--sky:#e0f2fe;--sky-m:#7dd3fc;--sky-d:#075985;--mint:#dcfce7;--mint-m:#86efac;--mint-d:#166534;--yel:#fef9c3;--yel-m:#facc15;--yel-d:#854d0e;--pink:#fce7f3;--pink-m:#f9a8d4;--pink-d:#9d174d;--lav:#ede9fe;--lav-m:#c4b5fd;--lav-d:#5b21b6;--teal:#ccfbf1;--teal-m:#5eead4;--teal-d:#115e59;--peach:#ffedd5;--peach-m:#fdba74;--peach-d:#9a3412;
+--ok:#15803d;--okbg:#e8f8ee;--bad:#b42318;--badbg:#fdecea;--warn:#92400e;--warnbg:#fff4de;--sh:0 4px 18px rgba(30,41,59,.07)}
+[data-t=c1]{--c:var(--sky);--cm:var(--sky-m);--cd:var(--sky-d)}[data-t=c2]{--c:var(--mint);--cm:var(--mint-m);--cd:var(--mint-d)}[data-t=c3]{--c:var(--yel);--cm:var(--yel-m);--cd:var(--yel-d)}[data-t=c4]{--c:var(--pink);--cm:var(--pink-m);--cd:var(--pink-d)}[data-t=c5]{--c:var(--lav);--cm:var(--lav-m);--cd:var(--lav-d)}[data-t=c6]{--c:var(--teal);--cm:var(--teal-m);--cd:var(--teal-d)}[data-t=c7]{--c:var(--peach);--cm:var(--peach-m);--cd:var(--peach-d)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0;font-weight:700}
+h1{font-size:clamp(28px,6.5vw,40px)}h2{font-size:22px}h3{font-size:18px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px) 10px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Lexend,sans-serif;font-weight:700;font-size:18px;min-height:44px}
+.brand i{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:28px;height:28px}.brand i b{border-radius:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--pri);color:var(--on);border-radius:99px;padding:8px 14px;font-weight:800;text-decoration:none;font-size:15px;min-height:40px}
+main{max-width:780px;margin:0 auto;padding:18px max(4vw,16px) 24px}
+.sub{color:var(--mute);margin:6px 0 16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh);margin:14px 0}
+.tint{background:var(--c);border-color:transparent;box-shadow:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:800;border-radius:14px;min-height:56px;justify-content:center}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current=page]{color:var(--pri);background:#eef2f7}
+@media(min-width:900px){.tabs{left:50%;right:auto;transform:translateX(-50%);width:560px;bottom:14px;border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh)}}
+.btn,.row button,.opt,.chip{border:2px solid var(--line);background:#fff;border-radius:16px;min-height:48px;padding:10px 16px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:hover,.row button:hover:not(:disabled){border-color:#94a3b8}
+.pri,.row .pri{background:var(--pri);border-color:var(--pri);color:var(--on)}
+.pri:disabled,.row button:disabled{opacity:.4;cursor:not-allowed}
+.big{width:100%;min-height:58px;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.row>*{flex:1 1 130px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:8px 14px;border-radius:99px;font-size:15px;white-space:nowrap}
+.chip[data-t]{background:var(--c);border-color:var(--c);color:var(--cd)}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip[data-t][aria-pressed=true]{background:var(--cd);border-color:var(--cd);color:#fff}
+.chip .n{opacity:.75;font-weight:600}
+.lbl{font-size:13px;font-weight:800;color:var(--mute);margin:10px 2px 4px}
+.tog{display:inline-flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--pri)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{background:var(--soft);color:var(--mute);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800}
+.tag[data-t]{background:var(--c);color:var(--cd)}.tag.ok{background:var(--okbg);color:var(--ok)}
+.ref{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:0 7px;font-size:13px;font-weight:700;white-space:nowrap}
+.qtext{font-size:19px;font-weight:700;margin:4px 0 14px;line-height:1.45}
+.opts{display:grid;gap:10px}
+.opt{justify-content:flex-start;align-items:flex-start;text-align:left;width:100%;min-height:58px;font-weight:600;font-size:17px;line-height:1.4;padding:12px 14px}
+.opt .L{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:800}
+.opt .tx{padding-top:3px}
+.opt.sel{border-color:var(--pri);background:#f1f5fb}.opt.sel .L{background:var(--pri);color:#fff}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .L{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .L{background:var(--bad);color:#fff}
+.st{display:block;font-size:14px;font-weight:800;margin-top:2px}.right .st{color:var(--ok)}.wrong .st{color:var(--bad)}
+.fb{border-radius:18px;padding:14px 16px;margin-top:14px;border:2px solid}
+.fb.good{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb>b:first-child{font-size:19px;display:block;margin-bottom:4px}.fb.good>b:first-child{color:var(--ok)}.fb.bad>b:first-child{color:var(--bad)}
+.fb p{margin:8px 0 0}.src{color:var(--mute);font-size:14px}
+.work{background:#fff;border-radius:14px;padding:10px 12px;margin-top:10px;border:1px solid rgba(0,0,0,.06)}
+.steps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:8px 0 0}
+.steps dt{font-weight:800;color:var(--mute);font-size:14px;padding-top:2px}.steps dd{margin:0;font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--cd,var(--pri));border-radius:99px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:var(--mute);font-size:15px;margin-bottom:6px}
+.qh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.bm{border:0;background:none;color:var(--pri);font-weight:800;min-height:44px;padding:0 4px;cursor:pointer;font-size:15px;white-space:nowrap}
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:var(--warnbg);color:var(--warn);border-radius:16px;padding:10px 14px;font-weight:700;margin:8px 0}
+.banner button{background:none;border:2px solid currentColor;color:inherit;border-radius:12px;min-height:40px;padding:4px 12px;font-weight:800;cursor:pointer}
+.hero{padding:22px;background:linear-gradient(135deg,#f0f9ff 0%,#f0fdf4 30%,#fefce8 55%,#f5f3ff 80%,#fdf2f8 100%);border:0}
+.hero p{margin:10px 0 0;color:var(--mute)}
+.cta{display:grid;gap:10px;margin-top:18px}
+.cta a{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding-right:44px!important;border-radius:18px;min-height:64px;padding:12px 18px;text-decoration:none;font-weight:800;font-size:18px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.cta a.pri{background:var(--pri);border-color:var(--pri);color:#fff}.cta small{display:block;font-weight:600;font-size:14px;opacity:.8}
+.cta a::after{content:"›";font-size:28px;line-height:1;opacity:.7;position:absolute;right:18px;top:50%;transform:translateY(-50%)}
+@media(min-width:620px){.cta{grid-template-columns:1fr 1fr 1fr}.cta a::after{display:none}}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:440px){.tgrid{grid-template-columns:1fr}}
+.tc{display:flex;flex-direction:column;gap:8px;background:var(--c);border-radius:20px;padding:16px;text-decoration:none;color:var(--ink);border:2px solid transparent;cursor:pointer;text-align:left;font:inherit}
+.tc:hover{border-color:var(--cm)}.tc b{font-family:Lexend,sans-serif;font-size:17px;color:var(--cd);line-height:1.2}.tc span{font-size:14px;color:var(--mute)}
+.tc .bar{background:rgba(255,255,255,.75)}
+.plan h3{margin:14px 0 6px;font-size:17px}
+.plan label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer;min-height:48px}
+.plan input{flex:none;width:24px;height:24px;margin-top:1px;accent-color:var(--pri)}
+.plan label.dn span{text-decoration:line-through;color:var(--mute)}
+.plan a{color:var(--pri);font-weight:800;margin-left:auto;white-space:nowrap}
+.thead{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.thead h2{color:var(--cd);font-size:24px}.thead p{margin:0;color:var(--mute);font-size:15px}
+details.sec{border:1px solid var(--line);border-radius:20px;margin:12px 0;background:#fff;box-shadow:var(--sh)}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:12px 18px;font-family:Lexend,sans-serif;font-weight:700;font-size:18px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"+";font:800 26px Nunito;color:var(--cd,var(--pri));flex:none}
+details.sec[open]>summary::after{content:"−"}
+details.sec>summary small{font:600 14px Nunito;color:var(--mute);margin-left:auto}
+.sb{padding:0 18px 18px}
+.pt{padding:12px 0;border-top:1px dashed var(--line)}.pt:first-child{border-top:0;padding-top:0}
+.pt h4{margin:0 0 4px;font-size:16px;font-family:Lexend,sans-serif;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pt p{margin:0}
+.fc{border-radius:16px;background:var(--c);padding:14px;margin:10px 0}
+.fc .fn{font-weight:800;font-size:15px;color:var(--cd);display:flex;justify-content:space-between;gap:8px}
+.fc .fx{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;font-size:22px;line-height:1.45;margin:6px 0;background:#fff;border-radius:12px;padding:8px 12px;overflow-wrap:anywhere}
+.fx sub,.steps sub{font-size:.65em}
+.sym{width:100%;border-collapse:collapse;font-size:15px}.sym td{padding:5px 6px;border-top:1px solid rgba(0,0,0,.07);vertical-align:top}
+.sym td:first-child{font-family:"Cambria Math",Cambria,Georgia,serif;font-weight:700;white-space:nowrap;font-size:16px}.sym td:last-child{text-align:right;white-space:nowrap;color:var(--mute)}
+.fc .nt{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.ex{background:var(--c);border-radius:16px;padding:14px}
+.mis{margin:0;padding-left:0;list-style:none}.mis li{padding:10px 0 10px 32px;border-top:1px dashed var(--line);position:relative}.mis li:first-child{border-top:0}
+.mis li::before{content:"✗";position:absolute;left:4px;top:9px;color:var(--bad);font-weight:800}
+.fig{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;margin:10px 0}.fig svg{display:block;width:100%;height:auto;font-family:Nunito,sans-serif}
+.fig img{display:block;width:100%;height:auto;border-radius:10px}.fig figcaption{font-size:14px;color:var(--mute);text-align:center;padding-top:4px}
+.dbout{margin:6px 0 0;font-size:15px;color:var(--yel-d);font-weight:700}
+.flag{padding:10px 0;border-top:1px dashed var(--line)}.flag:first-child{border-top:0}.flag b{color:var(--warn)}.flag p{margin:2px 0}
+.tq{border-left:6px solid var(--cm)}
+.tqh{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.qn{flex:none;width:52px;height:52px;border-radius:16px;background:var(--c);color:var(--cd);display:grid;place-items:center;font:800 18px Lexend,sans-serif}
+.stem{margin:6px 0 10px;font-weight:600}
+.given{background:var(--soft);border-radius:14px;padding:10px 14px;margin:8px 0;font-family:"Cambria Math",Cambria,Georgia,serif;font-size:17px}
+.given b{font-family:Nunito,sans-serif;font-size:14px;color:var(--mute);display:block}
+.parts{list-style:none;padding:0;margin:8px 0 0}
+.parts>li{padding:12px 0;border-top:1px dashed var(--line)}
+.pq{display:flex;gap:10px;font-weight:700}.pl{flex:none;color:var(--cd);min-width:28px}
+.hint{background:var(--warnbg);color:#5b3a00;border-radius:12px;padding:8px 12px;margin:8px 0 0 38px;font-size:15px}
+.hint::before{content:"Hint: ";font-weight:800}
+.sol{background:var(--okbg);border-radius:12px;padding:10px 12px;margin:8px 0 0 38px}
+.sol .steps{margin:0}.sol .steps dd{font-family:Nunito,sans-serif;font-size:16px}
+.mbar{position:sticky;top:calc(66px + env(safe-area-inset-top));z-index:10;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 8px 8px 14px;box-shadow:var(--sh);margin-bottom:10px}
+.timer{font-weight:800;font-variant-numeric:tabular-nums;font-size:20px;white-space:nowrap}.timer.low{color:var(--bad)}
+.mbar .cnt{flex:1;color:var(--mute);font-weight:700;font-size:15px}
+.mbar .pri{border:0;border-radius:14px;min-height:46px;padding:0 18px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.nb{min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;cursor:pointer;position:relative}
+.nb.a{background:#e8eef7;border-color:#93a8c6}.nb.cur{border-color:var(--ink)}
+.nb.f::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#d97706}
+.legend{font-size:14px;color:var(--mute);margin:10px 0 0}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.score .big2{font-family:Lexend,sans-serif;font-size:clamp(46px,13vw,68px);line-height:1;color:var(--pri)}
+.tb{margin:12px 0}.tb .meta{color:var(--ink)}
+.rv{border-left:6px solid var(--line);padding:12px 14px;border-radius:14px;background:var(--soft);margin:10px 0}
+.rv.wrong{border-color:var(--bad)}.rv.skip{border-color:#d97706}.rv.right{border-color:var(--ok)}
+.rv p{margin:6px 0}.rv .qq{font-weight:700}
+.badge{font-weight:800;font-size:14px;border-radius:99px;padding:2px 10px;margin-right:6px}
+.rv.wrong .badge{background:var(--badbg);color:var(--bad)}.rv.skip .badge{background:var(--warnbg);color:var(--warn)}.rv.right .badge{background:var(--okbg);color:var(--ok)}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.link{background:none;border:0;color:var(--pri);font-weight:800;cursor:pointer;min-height:44px;padding:0;text-decoration:underline}
+.danger{color:var(--bad)!important;border-color:var(--bad)!important}
+#modal{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.45);display:grid;place-items:center;padding:20px}
+#modal[hidden]{display:none}#modal .card{max-width:420px;width:100%;margin:0}#modal p{margin:10px 0 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:60;max-width:90vw}
+.foot{text-align:center;color:var(--mute);font-size:14px;margin:26px 0 6px}
+@media(prefers-reduced-motion:reduce){svg animate,svg animateMotion{display:none}}
+.lft{display:flex;align-items:center;gap:8px;min-width:0}.hub{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:none}.hub:hover{background:var(--soft)}.hub svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+details.sec{background:#fff}.ex,.given{background:var(--soft)}.ex{background:var(--c)}
+.chips.wrap{flex-wrap:wrap;overflow:visible}.chip:disabled{opacity:.4;cursor:not-allowed}
+.dtw{overflow-x:auto;margin:6px 0;-webkit-overflow-scrolling:touch}
+.dt{border-collapse:collapse;font:600 15px/1.35 Nunito,sans-serif;min-width:100%;background:#fff;border-radius:12px;overflow:hidden}
+.dt caption{text-align:left;font-weight:800;font-size:13px;color:var(--mute);padding:0 2px 4px}
+.dt th,.dt td{padding:7px 10px;border:1px solid var(--line);text-align:center;white-space:nowrap}
+.dt thead th{background:var(--soft);font-weight:800;color:var(--pri)}
+.dt tbody th{background:var(--soft);text-align:left;font-weight:800}
+.given{font-family:Nunito,sans-serif;font-size:16px}.given .dt{font-size:15px}
+.sol .dt{font-size:15px}.sol>p{margin:0}
+.spss{margin:4px 0 14px;border:1px solid #b9c3d0;border-radius:10px;overflow:hidden;background:#fff;font:13.5px/1.35 Arial,Helvetica,sans-serif}
+.spss .sth{background:#eef2f7;color:#1e3a5f;font-weight:700;padding:6px 10px;border-bottom:1px solid #b9c3d0}
+.spss .stw{overflow-x:auto}.spss table{border-collapse:collapse;min-width:100%}
+.spss th,.spss td{padding:5px 9px;border-bottom:1px solid #e2e8f0;white-space:nowrap;text-align:right}
+.spss thead th{background:#f8fafc;font-weight:700;color:#334155;text-align:center}.spss tbody th{text-align:left;font-weight:700;color:#1e293b;background:#f8fafc}
+.spss .stf{padding:6px 10px;color:#475569;font-size:12.5px;white-space:normal;border-top:1px solid #e2e8f0}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.qk{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink);min-height:64px}
+.qk b{font-family:Lexend,sans-serif;color:var(--pri);font-size:16px}.qk span{font-size:13.5px;color:var(--mute);line-height:1.3}.qk:hover{border-color:#94a3b8}
+@media(max-width:400px){.quick{grid-template-columns:1fr}}
+.pick{margin-top:16px;background:var(--pri);color:#fff;border-radius:18px;padding:16px 18px}
+.pick span{font-size:13px;font-weight:800;opacity:.8;text-transform:uppercase;letter-spacing:.05em}.pick b{display:block;font-family:Lexend,sans-serif;font-size:22px;margin:2px 0 6px}
+.pick p{margin:4px 0 0}.pick .src{color:#dbe4f0}
+.search{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:0 12px;min-height:48px;margin:10px 0}
+.search:focus-within{border-color:var(--pri)}.search svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.search input{border:0;outline:0;width:100%;background:transparent;font-size:16px;min-height:44px}
+.tl{background:var(--c);border-radius:16px;padding:12px 14px;margin:10px 0}.tl p{margin:4px 0 0}.tl .src{color:var(--cd);opacity:.95}
+.tlh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.tlh b{font-family:Lexend,sans-serif;color:var(--cd)}
+details.rc{border-top:1px dashed var(--line);padding:4px 0}details.rc:first-child{border-top:0}
+details.rc>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+details.rc>summary::-webkit-details-marker{display:none}
+details.rc>summary::before{content:"?";flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--cd);display:grid;place-items:center;font-weight:800}
+details.rc[open]>summary::before{content:"✓"}
+details.rc p{margin:0 0 8px 36px;background:var(--okbg);border-radius:12px;padding:8px 12px}
+.exl{background:var(--soft);border-radius:14px;padding:10px 14px;margin:10px 0 0}
+.sdse label{display:block;margin:6px 0 0;font:700 16px Nunito,sans-serif}.sdse .dbout{font-size:15px}.sdse input{width:100%;accent-color:var(--yel-d);height:36px}
+.ct .cc{min-width:44px;min-height:40px;border:2px solid transparent;background:var(--soft);border-radius:10px;font:800 16px Nunito,sans-serif;cursor:pointer;color:var(--ink)}
+.ct .cc.lo{border:2px dotted var(--peach-d)}.ct .cc.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.ct td{padding:4px}.ct .tot{color:var(--mute);font-weight:800}
+.chiout{background:var(--peach);border-radius:14px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.steps2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin-top:6px}.steps2 span:nth-child(odd){font-weight:800;color:var(--mute);font-size:14px}
+.warnline{margin:8px 0 0;color:var(--peach-d);font-weight:700}
+.lodot{display:inline-block;width:14px;height:14px;border:2px dotted var(--peach-d);border-radius:4px;vertical-align:-2px}
+.chi .legend{margin-top:4px}
+
+</style></head><body>
+<header class="top"><span class="lft"><a href="../" class="hub" aria-label="Back to all subjects" title="All subjects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><a href="#home" class="brand" aria-label="Home"><i aria-hidden="true"><b style="background:#7dd3fc"></b><b style="background:#86efac"></b><b style="background:#c4b5fd"></b><b style="background:#fdba74"></b></i>EdStats</a></span><span id="hm"></span></header>
+<main id="view"><p class="empty">Loading your revision kit…</p></main>
+<nav class="tabs" aria-label="Sections">
+<a href="#review" data-r="review"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/></svg>Review</a>
+<a href="#practice" data-r="practice"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12 3 3 5-6"/></svg>Practice</a>
+<a href="#solutions" data-r="solutions"><svg viewBox="0 0 24 24"><path d="M14 4l6 6L9 21H3v-6z"/><path d="m12 6 6 6"/></svg>Solutions</a>
+<a href="#mock" data-r="mock"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Mock Test</a>
+</nav>
+<div id="modal" hidden></div>
+<script>
+{
+
+const steps=a=>`<dl class="steps">${a.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+/* Content written from Salmin Hilary, "Education Statistics and Data Analysis".
+   All page references are PDF viewer pages (cover = 1). Printed page = PDF page − 9. */
+const TOPICS = [
+ {id:'c1',name:'Statistics and data analysis',short:'1 · Basics',pages:'PDF 10–19'},
+ {id:'c2',name:'Inquiry methods and measurement scales',short:'2 · Methods & scales',pages:'PDF 20–35'},
+ {id:'c3',name:'Sampling and standard error',short:'3 · Sampling & SE',pages:'PDF 36–54'},
+ {id:'c4',name:'Parametric and nonparametric tests',short:'4 · Param vs nonparam',pages:'PDF 55–60'},
+ {id:'c5',name:'Hypothesis testing, Cronbach’s alpha and t-tests',short:'5 · Hypotheses & t',pages:'PDF 61–85'},
+ {id:'c6',name:'One-way ANOVA',short:'6 · ANOVA',pages:'PDF 86–96'},
+ {id:'c7',name:'Chi-square tests',short:'7 · Chi-square',pages:'PDF 97–107'}
+];
+
+const REVIEW = {
+c1:{
+ figs:['workflow'],
+ summary:[
+  ['What statistics means','“Statistics” means two things: numerical facts (enrolment counts, pass rates) and the <b>methods</b> used to collect, organise, present, analyse and interpret data. In education it supports assessment, comparing groups, evaluating teaching, planning and policy. Conclusions are only as good as the data, the design and the interpretation.','PDF 10–11, 13–15'],
+  ['Descriptive vs inferential','<b>Descriptive</b> statistics summarise the data you actually have: the mean and spread of one class’s marks, a frequency table, a histogram. <b>Inferential</b> statistics use a sample to estimate or test something about a larger population, and always carry uncertainty: estimating the district mean from 12 sampled schools, testing whether a new method raised scores.','PDF 11–12'],
+  ['Population, sample, parameter, statistic','The <b>population</b> is every unit you want to describe (all 15,000 students at the university). The <b>sample</b> is the subset you actually observe (the 200 interviewed). A <b>parameter</b> describes the population (μ, σ, the true proportion p). A <b>statistic</b> is computed from the sample (x̄, s, p̂) and is used to estimate the parameter. The gap between them is <b>sampling error</b>.','PDF 18–19'],
+  ['Variables and data','A <b>variable</b> is a characteristic that varies between units (score, school type, absences); a <b>constant</b> is the same for everyone studied. <b>Categorical</b> variables put units into groups (school type, gender). <b>Quantitative</b> variables are measured numbers: <b>discrete</b> counts (absences, number of siblings) or <b>continuous</b> measurements (time, weight). A numeric code such as a student ID is still categorical. Univariate data has one variable per unit, bivariate two, multivariate more.','PDF 16–18'],
+  ['Independent and dependent variables','The <b>independent</b> variable is the presumed cause or the factor you group by or assign (teaching method). The <b>dependent</b> variable is the outcome you measure (test score). An association alone does not prove that one causes the other.','PDF 16–18'],
+  ['Primary and secondary data','<b>Primary</b> data are collected by you for this study (your own questionnaire). <b>Secondary</b> data already exist (last term’s attendance register, national exam results). Check how secondary data were defined and how complete they are.','PDF 15–17'],
+  ['The data-analysis process','Define the problem and target group → decide what to measure and collect the data → edit, code and check for errors and missing values → tabulate and graph → compute summaries or run tests → interpret and report, with limitations. Exploratory analysis looks for patterns; confirmatory analysis tests hypotheses stated in advance.','PDF 15–16'],
+  ['Describing data','Frequency = count; relative frequency = count ÷ total; cumulative frequency adds counts in order. Use a <b>bar chart</b> for categories and a <b>histogram</b> for intervals of a quantitative variable. Centre: mean, median, mode. Spread: range, variance, standard deviation. With skew or extreme values, the median (and IQR) describes the typical case better than the mean.','PDF 16–19']
+ ],
+ formulas:[
+  {n:'Mean',ref:'Ch 1',f:'x̄ = Σx / n',d:[['Σx','sum of all observations','same unit as x'],['n','number of observations','count']],note:'Pulled towards extreme values. Median = middle value after sorting (average the two middle values when n is even).'},
+  {n:'Sample variance and SD',ref:'Ch 1; used in Ch 5',f:'s² = Σ(x − x̄)² / (n − 1) &nbsp;·&nbsp; s = √s²',d:[['x − x̄','deviation of each value from the mean','unit of x'],['n − 1','degrees of freedom for a sample','count'],['s','sample standard deviation','unit of x']],note:'SD is in the original unit (marks, minutes). Divide by n − 1 for a sample.'},
+  {n:'Relative frequency',ref:'Ch 1',f:'relative frequency = f / N',d:[['f','count in the category','count'],['N','total count','count']],note:'Multiply by 100 for a percentage. Relative frequencies add to 1.'}
+ ],
+ example:{title:'Describe five quiz marks',ref:'practice example',q:'Marks: 4, 6, 7, 9, 14. Find the mean, median and standard deviation.',steps:[['Mean','x̄ = (4 + 6 + 7 + 9 + 14)/5 = 40/5 = <b>8</b>'],['Median','Sorted, the middle (3rd) value is <b>7</b>'],['Deviations','−4, −2, −1, 1, 6 → squares 16, 4, 1, 1, 36; sum = 58'],['Variance','s² = 58/(5 − 1) = 14.5'],['SD','s = √14.5 = <b>3.81 marks</b>'],['Meaning','The 14 pulls the mean above the median: a mild right skew.']]},
+ mistakes:['Calling a value computed from the sample (x̄, p̂) a parameter. Parameters belong to the population.','Treating a numeric code (ID number, postal code) as quantitative.','Using a bar chart for a continuous variable split into intervals: that is a histogram.','Dividing by n instead of n − 1 for a sample variance.','Saying an association proves cause and effect.'],
+ recall:[['A teacher reports the mean of her own class. Descriptive or inferential?','Descriptive: she is summarising the data she has, not generalising beyond it.'],['100 of 5,000 bricks are checked for cracks. What is the parameter?','The proportion of all 5,000 bricks that are cracked (PDF 19, Q4).'],['Is “number of absences” discrete or continuous?','Discrete: it is a count.']]
+},
+c2:{
+ figs:['scales'],
+ summary:[
+  ['Introspection','The person reflects on and reports their own thoughts, feelings or experiences. It gives direct access to inner experience but is subjective and hard to verify independently.','PDF 20–21'],
+  ['Observation','Systematically watching and recording behaviour in a natural or controlled setting, without changing it. Risks: observer bias, people behaving differently because they are watched, and incomplete records. Use a clear observation schedule and trained observers.','PDF 21–22'],
+  ['Interview','Asking respondents questions face to face or by phone. <b>Structured</b> interviews use the same questions in the same order for everyone (comparable answers). <b>Unstructured</b> or semi-structured interviews allow probing and follow-up (richer, harder to compare). Watch for leading wording, social desirability and interviewer influence.','PDF 22–24'],
+  ['Case study','An in-depth study of one person, class, school or event using several sources (interviews, records, observation). Rich detail; generalising to other settings needs care.','PDF 24–26'],
+  ['Experiment','The researcher <b>manipulates</b> the independent variable (assigns the teaching method) and measures the effect. Random assignment and a comparison group protect against confounding. Without manipulation, it is not an experiment.','PDF 24–26'],
+  ['Correlational, cross-sectional and longitudinal','A <b>correlational</b> study measures how strongly two variables move together (coefficient from −1 to +1) but cannot by itself show cause. A <b>cross-sectional</b> study compares different groups at one point in time (10-, 15- and 20-year-olds). A <b>longitudinal</b> study follows the same people over time (tracks change; risk of drop-out).','PDF 27–28'],
+  ['Questionnaires and instruments','Standardised open or closed questions. Pilot the instrument, avoid ambiguous, leading or double-barrelled items, and plan for non-response. <b>Cognitive</b> instruments measure achievement and aptitude; <b>non-cognitive</b> ones measure attitudes, interests, values and personality, where faking and socially desirable answers are a risk. <b>Reliability</b> = consistency; <b>validity</b> = measuring what you intend to measure.','PDF 29–31'],
+  ['The four measurement scales','<b>Nominal</b>: labels with no order (school type, gender, ID). <b>Ordinal</b>: ordered categories with unequal or unknown gaps (class rank, poor/fair/good). <b>Interval</b>: equal gaps but an arbitrary zero (°C; the book treats test scores as interval, since a score of 0 does not mean zero knowledge). <b>Ratio</b>: equal gaps and a true zero, so ratios make sense (height, weight, minutes studied).','PDF 32–34']
+ ],
+ formulas:[],
+ example:{title:'Classify the motorcycle survey variables',ref:'PDF 34–35, Exercise Q2',q:'Gender, brand, number of previous motorcycles, telephone area code, weight of the motorcycle.',steps:[['Categorical','Gender, brand, telephone area code (a code is a label)'],['Discrete numerical','Number of previous motorcycles (a count)'],['Continuous numerical','Weight as equipped (measured, can take any value in a range)']]},
+ mistakes:['Calling an observational study an experiment because the outcome is a number. Only manipulation makes an experiment.','Treating a postal code or phone area code as numerical because it is written in digits.','Confusing random <b>sampling</b> (who is in the study) with random <b>assignment</b> (who gets which treatment).','Saying 20 °C is “twice as hot” as 10 °C. Ratios need a true zero (ratio scale).','Treating a single Likert item as interval without saying so; it is ordinal.'],
+ recall:[['Students rank-ordered 1st, 2nd, 3rd. Which scale?','Ordinal: order is known, but the gaps between ranks are not equal.'],['What makes the TV-and-reading study observational?','Researchers recorded existing viewing habits; they did not assign hours of TV (PDF 35, Q3).'],['Name one risk of observation.','Observer bias, or people changing their behaviour because they know they are watched.']]
+},
+c3:{
+ figs:['sampling','sdse'],
+ summary:[
+  ['Population, frame and unit','The <b>target population</b> is the group you want to describe. The <b>sampling frame</b> is the actual list you select from (school register). The <b>sampling unit</b> is what you pick at each stage: a school first, then pupils. A sample should represent the population; a large but badly chosen sample is still biased.','PDF 36–37'],
+  ['Deciding sample size','Four strategies in the book: (1) a <b>census</b> for small populations, (2) copy the size used in <b>similar studies</b>, (3) <b>published tables</b> (e.g. 95% confidence, p = 0.5, ±5% precision), (4) a <b>formula</b>. Size depends on the precision you need, confidence level, variability, population size, expected response rate, cost and the analysis planned.','PDF 37–40'],
+  ['Probability sampling','Every member has a known, non-zero chance of selection. <b>Simple random</b>: draw names from the full list by lottery or random numbers. <b>Systematic</b>: random start, then every k-th name (k = N/n); beware a list with a repeating pattern. <b>Stratified random</b>: split into non-overlapping strata (year, faculty) and draw randomly <b>within every stratum</b>; allocation can be proportionate. <b>Cluster</b>: randomly choose whole groups (schools, classes) and survey everyone in them (one-stage) or a sample within them (two-stage).','PDF 40–45'],
+  ['Stratified vs cluster: the exam trap','Stratified: you sample <b>from every</b> group, so all groups are represented, which improves precision when groups differ. Cluster: you sample <b>some whole</b> groups, which is cheaper and needs no full list of individuals, but loses precision when people within a cluster are alike.','PDF 43–45'],
+  ['Non-probability sampling','<b>Convenience</b>: whoever is easy to reach (your own class). <b>Purposive</b>: deliberately chosen information-rich cases. <b>Quota</b>: fill set numbers per group without random selection. <b>Snowball</b>: participants recruit others (hard-to-reach groups). Selection chances are unknown, so generalising is risky.','PDF 46'],
+  ['Central limit theorem','For independent observations from a population with finite variance, the distribution of the sample <b>mean</b> across repeated samples gets closer to normal as n grows, even if the raw scores are skewed. It describes sample means, not individual scores.','PDF 47–48'],
+  ['Standard error','The <b>standard error</b> (SE) is the standard deviation of a statistic across repeated samples: how much x̄ would typically vary from sample to sample. SD describes spread of <b>individual</b> scores; SE describes precision of an <b>estimate</b>. SE shrinks as n grows: quadrupling n halves the SE. In the book’s classroom game, the SD of 30 sample means (3.01 mmHg) matched 9.4/√10 = 2.97 mmHg.','PDF 49–51'],
+  ['Why sample at all?','Lower cost, faster results, better accuracy through careful supervision of fewer cases, feasibility when the whole population is unavailable or testing destroys the item, and scope to collect more detail per unit.','PDF 52']
+ ],
+ formulas:[
+  {n:'SE of the mean',ref:'PDF 50',f:'SE(x̄) = σ / √n &nbsp;or&nbsp; s / √n',d:[['σ','population SD (when known)','unit of x'],['s','sample SD (when σ unknown)','unit of x'],['n','sample size','count']],note:'Example 2: s = 12, n = 36 → SE = 12/6 = 2 marks.'},
+  {n:'SE of a proportion',ref:'PDF 51',f:'SE(p̂) = √[ p̂(1 − p̂) / n ]',d:[['p̂','sample proportion','0–1'],['n','sample size','count']],note:'60 of 100 passed: √(0.6 × 0.4 / 100) = 0.049, about 4.9 percentage points.'},
+  {n:'Sample size for a proportion',ref:'PDF 40 (formula approach)',f:'n₀ = z² p(1 − p) / e²',d:[['z','1.96 for 95% confidence','—'],['p','expected proportion (0.5 if unknown)','0–1'],['e','margin of error as a decimal','0–1']],note:'95%, p = 0.5, e = 0.05 → n₀ = 384.2, round up to 385. Inflate for non-response.'},
+  {n:'Proportionate stratified allocation',ref:'PDF 43–45',f:'n<sub>h</sub> = n × N<sub>h</sub> / N',d:[['N<sub>h</sub>','size of stratum h','count'],['N','population size','count'],['n','total sample size','count']],note:'A stratum with 30% of the population gets 30% of the sample.'}
+ ],
+ example:{title:'Standard error of the mean (Example 1)',ref:'PDF 50',q:'Eight students have mean 40 and SD 3. Find the standard error of the mean.',steps:[['Formula','SE = s / √n'],['Substitute','SE = 3 / √8 = 3 / 2.828'],['Answer','<b>SE ≈ 1.06</b>'],['Meaning','Means of repeated samples of 8 would typically differ from the population mean by about 1 mark.']]},
+ mistakes:['Mixing up stratified (some from <b>every</b> group) and cluster (<b>all</b> from some groups).','Thinking a huge convenience sample is representative. Size does not remove selection bias.','Saying the CLT makes individual scores normal. It is about the distribution of sample means.','Using SD where SE is needed (or the reverse).','Forgetting that SE halves only when n is <b>quadrupled</b>, not doubled.'],
+ recall:[['Every 50th person after the 24th is chosen. Which design?','Systematic sampling (PDF 53, Q5 V).'],['n goes from 25 to 100. What happens to SE?','It halves, because √100/√25 = 2.'],['40 of 100 prefer online learning. SE of p̂?','√(0.4 × 0.6/100) = 0.049 (PDF 51–52).']]
+},
+c4:{
+ figs:['skew'],
+ summary:[
+  ['Parametric tests','Tests built on a model with population parameters such as means and variances: <b>t-tests, ANOVA, Pearson correlation</b>. They are powerful when their assumptions hold.','PDF 55–56'],
+  ['Typical parametric assumptions','(1) The dependent variable is interval or ratio. (2) Observations are independent: one person’s score does not affect another’s (for paired data, the <b>pairs</b> are independent). (3) Data are approximately <b>normal</b> within each group (for a paired t-test, the differences). (4) <b>Homogeneity of variance</b>: groups have similar variances (pooled t, classical ANOVA). (5) No extreme outliers. Small samples are the most sensitive.','PDF 56–58'],
+  ['Shape: skewness and kurtosis','<b>Skewness</b> is asymmetry. Right (positive) skew has a long right tail and mean > median; left (negative) skew the reverse. <b>Kurtosis</b> concerns peak and tails: leptokurtic (K > 3, sharp peak, heavy tails), mesokurtic (K ≈ 3, normal), platykurtic (K < 3, flat, light tails). Check with histograms and Q–Q plots.','PDF 56–57'],
+  ['Homogeneity of variance','ANOVA and the pooled t-test assume equal group variances. <b>Levene’s test</b> checks this: p > .05 is consistent with equal variances. If they clearly differ, use the Welch t-test or Welch ANOVA.','PDF 57–58'],
+  ['Non-parametric tests','Rank-, sign- or count-based tests used for nominal or ordinal data or when parametric assumptions fail. The book lists: <b>chi-square</b>, <b>Mann–Whitney U</b> (2 independent groups), <b>Wilcoxon</b> signed-rank and rank-difference methods (ρ and T), coefficient of concordance (W), the median test, <b>Kruskal–Wallis H</b> (3+ independent groups) and <b>Friedman</b> (3+ related conditions). They still have assumptions, such as independence.','PDF 58–60'],
+  ['Matching pairs to remember','Independent t ↔ Mann–Whitney U · Paired t ↔ Wilcoxon signed-rank · One-way ANOVA ↔ Kruskal–Wallis H · Repeated measures ↔ Friedman · Categorical counts → chi-square.','PDF 58–60']
+ ],
+ formulas:[],
+ example:{title:'Choose the family',ref:'practice example',q:'Twenty pupils rate a lesson on a 5-point scale (poor … excellent) under two different teachers (different pupils per teacher). Parametric or not?',steps:[['Outcome','A single 5-point rating is ordinal'],['Design','Two independent groups'],['Choice','<b>Mann–Whitney U</b> (non-parametric)'],['Why','It compares ranks and does not need interval data or normality']]},
+ mistakes:['Believing non-parametric tests have no assumptions. They still need independence and a suitable design.','Checking normality on the raw before/after scores for a paired t-test. Check the differences.','Thinking Levene’s test establishes independence. Independence comes from the design.','Using one-way ANOVA for the same people measured three times (that is repeated measures; Friedman is the rank version).'],
+ recall:[['A long right tail: is the mean above or below the median?','Above: the tail pulls the mean towards it.'],['Rank test for 3 independent groups?','Kruskal–Wallis H.'],['K > 3 means…?','Leptokurtic: sharp peak with heavy tails (PDF 57).']]
+},
+c5:{
+ figs:['ttail'],
+ summary:[
+  ['Hypotheses','A <b>research hypothesis</b> is a testable statement about a difference or relationship. <b>H₀</b> (null) says there is no difference or relationship (μ = μ₀); it is the one that is actually tested. <b>H₁</b> (alternative) says there is: <b>two-tailed</b> (≠) or <b>one-tailed</b> (> or <). Choose the direction before you see the data.','PDF 61–65'],
+  ['The five steps','(1) State H₀ and H₁. (2) Choose α (usually .05). (3) Choose the test from the design and data and compute the statistic and df. (4) Compare p with α, or |t| with the critical value. (5) Decide and conclude in the context of the question.','PDF 67–70'],
+  ['p-value and decision','The p-value is the probability, <b>if H₀ were true</b>, of a result at least as extreme as the one observed. <b>p ≤ α → reject H₀</b> (statistically significant). <b>p > α → fail to reject H₀</b>: not enough evidence, which is not proof that H₀ is true. SPSS labels the p-value “Sig.”; report “.000” as <b>p < .001</b>.','PDF 67–69'],
+  ['Type I and Type II errors','<b>Type I</b>: rejecting a true H₀ (false alarm); its probability is α. <b>Type II</b>: failing to reject a false H₀ (missed effect); probability β. <b>Power</b> = 1 − β; it rises with a larger sample, a larger effect and less variability. Only a census avoids both errors.','PDF 65–66'],
+  ['Significance vs practical importance','A tiny difference can be “significant” with a huge sample, and a large difference can be non-significant with a tiny one. Always report the size of the difference (and a confidence interval) and judge whether it matters in the classroom.','PDF 68–69'],
+  ['Cronbach’s alpha','Measures <b>internal consistency</b>: how well the items of a multi-item scale (e.g. Likert items on motivation) hang together. Ranges 0–1. Book guide: ≥ .90 excellent, .80–.89 good, .70–.79 acceptable, .60–.69 questionable, .50–.59 poor, < .50 unacceptable. Reverse-code negatively worded items first. SPSS: Analyze → Scale → Reliability Analysis (model Alpha). This α is not the significance level α.','PDF 71–72'],
+  ['Three t-tests','<b>One-sample</b>: one group vs a known value (μ₀). <b>Independent samples</b>: two unrelated groups (experimental vs control, boys vs girls). <b>Paired samples</b>: the same people twice, or matched pairs (pre-test vs post-test). Scores should be interval/ratio.','PDF 73'],
+  ['Reading SPSS t-test output','Analyze → Compare Means → One-Sample / Independent-Samples / Paired-Samples T Test. Independent: check <b>Levene’s test</b> first: Sig. > .05 → read the “Equal variances assumed” row; Sig. < .05 → the “not assumed” (Welch) row. Then read t, df, Sig. (2-tailed) and the 95% CI: if the CI for the difference excludes 0, the result is significant at .05.','PDF 76–77, 81, 84']
+ ],
+ formulas:[
+  {n:'One-sample t',ref:'PDF 74–76',f:'t = (x̄ − μ₀) / (s / √n), &nbsp;df = n − 1',d:[['x̄','sample mean','unit of x'],['μ₀','hypothesised population mean','unit of x'],['s','sample SD','unit of x']],note:'Haemoglobin example: t = (8.95 − 12)/(1.802/√10) = −5.35, df = 9.'},
+  {n:'Independent t (pooled)',ref:'PDF 80–81',f:'s<sub>p</sub>² = [(n₁−1)s₁² + (n₂−1)s₂²] / (n₁+n₂−2) &nbsp;·&nbsp; t = (x̄₁ − x̄₂) / [s<sub>p</sub>√(1/n₁ + 1/n₂)]',d:[['s<sub>p</sub>²','pooled variance','unit²'],['df','n₁ + n₂ − 2','count']],note:'With raw data: s<sub>p</sub>² = [Σ(x−x̄)² + Σ(y−ȳ)²]/(n₁+n₂−2). Welch version: SE = √(s₁²/n₁ + s₂²/n₂).'},
+  {n:'Paired t',ref:'PDF 82–84',f:'t = d̄ / (s<sub>d</sub> / √n), &nbsp;s<sub>d</sub> = √{[Σd² − (Σd)²/n] / (n − 1)}',d:[['d','difference for each pair (same order every time)','unit of x'],['n','number of pairs','count'],['df','n − 1','count']],note:'Blood-pressure example: d̄ = 58.125, t = 9.39, df = 7.'},
+  {n:'Cronbach’s alpha',ref:'PDF 71–72',f:'α = [k/(k − 1)] × [1 − Σs<sub>i</sub>² / s<sub>total</sub>²]',d:[['k','number of items','count'],['s<sub>i</sub>²','variance of item i','—'],['s<sub>total</sub>²','variance of the total scores','—']],note:'k = 4, Σs<sub>i</sub>² = 6, s<sub>total</sub>² = 15 → α = (4/3)(1 − 0.4) = 0.80 (good).'}
+ ],
+ example:{title:'One-sample t-test: haemoglobin',ref:'PDF 74–76',q:'Ten patients: 10.5, 9, 6.5, 8, 11, 7, 7.5, 8.5, 9.5, 12. Does the mean differ from 12 g/dl? α = .05.',steps:[['Hypotheses','H₀: μ = 12 &nbsp; H₁: μ ≠ 12'],['Summaries','x̄ = 89.5/10 = 8.95; Σ(x − x̄)² = 29.225; s = √(29.225/9) = 1.802'],['Statistic','t = (8.95 − 12)/(1.802/√10) = <b>−5.35</b>, df = 9'],['Critical value','t<sub>.05, two-tailed, 9</sub> = 2.262; |−5.35| > 2.262'],['p-value','p ≈ .0005'],['Decision','Reject H₀: the patients’ mean is significantly <b>lower</b> than 12 g/dl.']]},
+ mistakes:['Writing “accept H₀”. Say “fail to reject H₀”: the data are consistent with H₀ but do not prove it.','Treating p as the probability that H₀ is true.','Comparing the signed t (−5.35) with +2.262 and concluding “not significant”. Compare |t| for a two-tailed test.','Using df = n for the one-sample test, or n₁ + n₂ − 1 for the independent test.','Running an independent t-test on before/after scores from the same students.','Reading the wrong SPSS row: check Levene first.'],
+ recall:[['p = .03, α = .05. Decision?','Reject H₀ (p ≤ α).'],['Rejecting a true H₀ is which error?','Type I.'],['Two classes of 12: pooled df?','12 + 12 − 2 = 22.']]
+},
+c6:{
+ figs:['anova'],
+ summary:[
+  ['Why ANOVA','To compare the means of <b>three or more independent groups</b> on one quantitative outcome in a single test. Running many t-tests inflates the Type I error. One factor (e.g. teaching method) with k levels → one-way ANOVA.','PDF 86–87'],
+  ['Hypotheses','H₀: μ₁ = μ₂ = … = μ<sub>k</sub> (all population means are equal). H₁: <b>at least one</b> mean differs; not that every mean differs.','PDF 87–88'],
+  ['The logic of F','Total variation is split into <b>between-groups</b> variation (group means around the grand mean: the effect plus chance) and <b>within-groups</b> variation (scores around their own group mean: chance alone). F = MS<sub>between</sub>/MS<sub>within</sub>. If H₀ is true, F is near 1; a large F is evidence against H₀.','PDF 87–89'],
+  ['Assumptions','(a) <b>Normality</b>: scores within each group roughly normal. (b) <b>Randomness/independence</b>: random sampling or assignment and independent observations. (c) <b>Homogeneity of variance</b>: similar group variances (check Levene). If Levene’s p < .05, read the <b>Welch ANOVA</b> table instead.','PDF 87–88, 95'],
+  ['After a significant F','The F test only says “some difference exists”. Use a <b>post hoc</b> test (Tukey HSD under equal variances; Games–Howell when variances differ) to see which pairs differ. Significant pairs have p < .05 or an asterisk next to the mean difference.','PDF 94–95'],
+  ['Effect size: eta squared','η² = SS<sub>between</sub>/SS<sub>total</sub>: the proportion of variance in the outcome explained by group membership (η² = .873 means 87.3%). In SPSS: Analyze → Compare Means → Means, Options → ANOVA table and eta.','PDF 95'],
+  ['Running it in SPSS','Analyze → Compare Means → One-Way ANOVA. Dependent List = the score; Factor = the group. Post Hoc → Tukey. Options → Descriptive, Homogeneity of variance test, Welch, Means plot. Report as F(df<sub>B</sub>, df<sub>W</sub>) = value, p = value.','PDF 94–95']
+ ],
+ formulas:[
+  {n:'Sums of squares (computing form)',ref:'PDF 89–90',f:'SS<sub>B</sub> = Σ[(Σx)²/n] − (ΣΣx)²/N &nbsp;·&nbsp; SS<sub>W</sub> = ΣΣx² − Σ[(Σx)²/n] &nbsp;·&nbsp; SS<sub>T</sub> = ΣΣx² − (ΣΣx)²/N',d:[['n','size of each group','count'],['N','total number of scores','count'],['(ΣΣx)²/N','correction term','—']],note:'Check: SS<sub>T</sub> = SS<sub>B</sub> + SS<sub>W</sub>.'},
+  {n:'Mean squares and F',ref:'PDF 89, 93–94',f:'MS<sub>B</sub> = SS<sub>B</sub>/(k − 1) &nbsp;·&nbsp; MS<sub>W</sub> = SS<sub>W</sub>/(N − k) &nbsp;·&nbsp; F = MS<sub>B</sub>/MS<sub>W</sub>',d:[['k','number of groups','count'],['df','k − 1 and N − k','count']],note:'Compare with F<sub>crit</sub>(k − 1, N − k) from the F table (PDF 110).'},
+  {n:'Eta squared',ref:'PDF 95',f:'η² = SS<sub>B</sub> / SS<sub>T</sub>',d:[['η²','proportion of variance explained','0–1']],note:'Teaching-methods example: 11.11/44.44 = 0.25.'}
+ ],
+ example:{title:'Three teaching methods (18 students)',ref:'PDF 90–94',q:'A: 3, 4, 2, 5, 4, 6 · B: 4, 3, 3, 5, 7, 2 · C: 1, 1, 3, 2, 3, 4. Test at α = .05.',steps:[['Totals','ΣA = 24, ΣB = 24, ΣC = 14; ΣΣx = 62; ΣΣx² = 106 + 112 + 40 = 258'],['Correction','62²/18 = 213.56'],['SS between','576/6 + 576/6 + 196/6 − 213.56 = 224.67 − 213.56 = <b>11.11</b>'],['SS within','258 − 224.67 = <b>33.33</b>; SS total = 44.44'],['Mean squares','MS<sub>B</sub> = 11.11/2 = 5.56; MS<sub>W</sub> = 33.33/15 = 2.22'],['F','F(2, 15) = 5.56/2.22 = <b>2.50</b>; F<sub>crit</sub> = 3.68; p ≈ .116'],['Decision','Fail to reject H₀: no significant difference between the methods.']]},
+ mistakes:['Writing H₁ as “all means are different”.','Swapping the df: between = k − 1, within = N − k.','Dividing SS by N instead of by df.','Concluding which groups differ from F alone. That needs a post hoc test.','Using one-way ANOVA for repeated measures on the same people.'],
+ recall:[['k = 3 groups, N = 15. df?','Between 2, within 12.'],['SS total 70, SS between 28. SS within?','42.'],['F is close to 1. What does that suggest?','Between-group variation is about what chance alone would give: little evidence of a difference.']]
+},
+c7:{
+ figs:['oe','chi'],
+ summary:[
+  ['What chi-square does','A non-parametric test for <b>frequencies (counts)</b> in categories: sex, party, pass/fail, school type. It compares what you observed (O) with what you would expect (E) if H₀ were true.','PDF 97–98'],
+  ['Goodness of fit (one variable)','Do the counts of <b>one</b> categorical variable match a stated distribution (equal, or given proportions)? E = N × p for each category; df = k − 1. Example: 50 students’ preferences for 5 parties, E = 10 each.','PDF 98–100'],
+  ['Contingency / independence (two variables)','Are <b>two</b> categorical variables associated (faculty × party)? E for each cell = (row total × column total) / grand total; df = (r − 1)(c − 1). The <b>homogeneity</b> version compares the distribution of one variable across separately sampled groups, with the same arithmetic.','PDF 98–99, 101–105'],
+  ['Assumptions','Counts, not percentages or means; mutually exclusive categories; independent observations (each person counted once); and <b>adequate expected counts</b>: a common rule is no E below 1 and no more than 20% of cells with E < 5. For a sparse 2×2 table, use Fisher’s exact test. Combine categories only if it makes sense.','PDF 98, 106'],
+  ['Reading the result','Large χ² (above the critical value; p ≤ .05) → reject H₀: the counts depart from expectation, or the variables are associated. Look at the cell contributions (O − E)²/E to see where the difference lies. Association does not prove cause, and a non-significant result does not prove independence.','PDF 100, 105–107'],
+  ['SPSS','Data entered as one row per category combination with a count → <b>Data → Weight Cases</b> by the frequency first. Goodness of fit: Analyze → Nonparametric Tests → Legacy Dialogs → Chi-square (expected: all categories equal, or Values). Independence: Analyze → Descriptive Statistics → <b>Crosstabs</b>, Statistics → Chi-square, Cells → Observed and Expected. Read the “Pearson Chi-Square” row and its Asymptotic Significance (2-sided), plus the footnote on expected counts below 5.','PDF 100–101, 106–107']
+ ],
+ formulas:[
+  {n:'Pearson chi-square',ref:'PDF 99–100',f:'χ² = Σ (O − E)² / E',d:[['O','observed count','count'],['E','expected count under H₀','count']],note:'Each term is a cell’s contribution; all terms are ≥ 0.'},
+  {n:'Expected counts',ref:'PDF 99, 102–104',f:'Goodness of fit: E = N × p<sub>i</sub> &nbsp;·&nbsp; Contingency: E = (RT × CT) / GT',d:[['p<sub>i</sub>','hypothesised proportion','0–1'],['RT, CT, GT','row, column and grand totals','count']],note:'Education × Labour: 18 × 14 / 50 = 5.04.'},
+  {n:'Degrees of freedom',ref:'PDF 99–100, 105',f:'GoF: df = k − 1 &nbsp;·&nbsp; Contingency: df = (r − 1)(c − 1)',d:[['k','number of categories','count'],['r, c','rows and columns','count']],note:'3 faculties × 5 parties → df = 2 × 4 = 8; critical χ² at .05 = 15.51.'}
+ ],
+ example:{title:'Party preference: goodness of fit',ref:'PDF 99–100',q:'50 students prefer PDP 18, APC 10, Labour 14, APGA 6, AD 2. Equal preference? α = .05.',steps:[['Hypotheses','H₀: the five parties are equally preferred. H₁: they are not.'],['Expected','E = 50/5 = 10 in every category'],['Contributions','(18−10)²/10 = 6.4; 0; 1.6; 1.6; 6.4'],['Statistic','χ² = <b>16.0</b>, df = 5 − 1 = 4'],['Critical value','χ²<sub>.05, 4</sub> = 9.49; 16.0 > 9.49 (p ≈ .003)'],['Decision','Reject H₀: preferences are not equal; PDP is over- and AD under-represented.']]},
+ mistakes:['Running chi-square on percentages or means instead of counts.','Using df = k for goodness of fit, or r × c for a contingency table.','Ignoring small expected counts (the faculty × party table has 11 of 15 cells with E < 5).','Saying p > .05 “proves the variables are independent”.','Forgetting to weight cases in SPSS when each row is a count.'],
+ recall:[['O = 8, E = 4. Contribution?','(8 − 4)²/4 = 4.'],['A 3 × 5 table: df?','(3 − 1)(5 − 1) = 8.'],['40 students, 10 equally likely ages: E per age?','4 (PDF 107, Q2).']]
+}
+};
+
+/* Source notes: [where, what the book says, what this site does]. */
+const FLAGS = [
+ ['PDF 85, Exercise I','Gives σ₁ = 2.60 and σ₂ = 2.52 but asks for Student’s t from sample results.','Treated as sample SDs (s₁, s₂), which is what a t-test needs. t = 2.708, df = 22.'],
+ ['PDF 85, Exercise II','No significance level or direction is given for the test–retest data.','Solved two-tailed at α = .05, the book’s default elsewhere.'],
+ ['PDF 94, ANOVA example','Divides MS<sub>B</sub> by “2.963”, although MS<sub>W</sub> was computed as 2.222 on PDF 93.','2.963 is a typo. 5.56/2.222 = 2.50, which matches the book’s final F = 2.502.'],
+ ['PDF 92–94','The correction term 62²/18 is printed as 213.55; SS<sub>B</sub> 11.12 and SS<sub>T</sub> 44.45.','Exact values: 213.56, 11.11 and 44.44. Rounding only; F and the decision are unchanged.'],
+ ['PDF 104–105, contingency table','Cell 13 shows O − E = −2.28, but its square is given as 1.1664.','O − E = 2 − 3.08 = −1.08 and (−1.08)² = 1.1664, so only the printed difference is a typo; χ² = 3.379 is correct.'],
+ ['PDF 105, contingency conclusion','Concludes there is “no association” from χ² = 3.38 < 15.51.','11 of 15 expected counts are below 5 and 3 are below 1, so the chi-square approximation is unreliable. The site says “no significant evidence of association”, and suggests an exact test or (if justified) merging categories.'],
+ ['PDF 107, decision rule','“If p > 0.05 … the variables are independent of one another.”','A non-significant result means insufficient evidence of association, not proof of independence. The site uses that wording.'],
+ ['PDF 63, 94','Uses “accept the null hypothesis”.','The site says “fail to reject H₀”, which the book itself also uses on PDF 68.'],
+ ['PDF 67, 69','Defines the p-value as “the probability of an event occurring” and significance as “the probability that an effect is not due to chance alone”.','Both are loose. The site uses: p = probability of data at least this extreme <b>if H₀ were true</b>.'],
+ ['PDF 100','Writes the 5% level as “(0.5)” and says observed frequencies are “significantly associated with” the expected ones.','Read as 0.05. The correct conclusion is that the observed counts differ significantly from the expected counts.'],
+ ['PDF 39–40, sample-size tables','Two entries are hard to read in the scan: Table 1, N = 1,000 at ±5% looks like “236”, and Table 2, N = 100 at ±5% looks like “31”.','The usual published values (Israel/Glenn) are 286 and 81. Check your printed copy; these entries are not used in any question here.'],
+ ['PDF 111, χ² table','Three misprints: df 13 at .01 shows 72.688; df 24 at .10 shows 32.196; df 26 at .02 shows 41.856.','Correct values: 27.688, 33.196 and 42.856. The values used on this site (df 4, 8, 9) are printed correctly.'],
+ ['PDF 74–76 vs PDF 85','The one-sample example uses haemoglobin, not education data.','Kept as in the book; the site’s MCQs add education examples in the same format.'],
+ ['PDF 107, age exercise','Asks for a uniform test without stating α.','Solved at α = .05. Every expected count is 4 (below 5); a simulation check gives the same decision.'],
+ ['Whole book','All seven self-assessment/exercise sets were legible (PDF 19, 34–35, 53–54, 60, 85, 95–96, 107).','Every question is solved in Worked Solutions. Nothing had to be guessed.']
+];
+
+/* SPSS-style output tables. Values are computed from the book's own example data (checked with scipy). */
+const spss=(title,head,rows,foot='')=>`<div class="spss"><div class="sth">${title}</div><div class="stw"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${foot?`<div class="stf">${foot}</div>`:''}</div>`;
+const T_ONE=spss('One-Sample Test · Test Value = 12',['','t','df','Sig. (2-tailed)','Mean Difference','95% CI Lower','95% CI Upper'],[['HV','−5.352','9','.000','−3.05000','−4.3391','−1.7609']]);
+const T_IND=spss('Independent Samples Test',['','Levene F','Levene Sig.','t','df','Sig. (2-tailed)','Mean Diff.','95% CI Lower','95% CI Upper'],[['Equal variances assumed','.000','1.000','.968','10','.356','1.000','−1.3012','3.3012'],['Equal variances not assumed','','','.968','10.000','.356','1.000','−1.3012','3.3012']]);
+const T_PAIR=spss('Paired Samples Test · Pair 1: Test − Retest',['','Mean','Std. Dev.','Std. Error Mean','95% CI Lower','95% CI Upper','t','df','Sig. (2-tailed)'],[['Test − Retest','−.200','1.229','.389','−1.079','.679','−.514','9','.619']]);
+const T_ANOVA=spss('ANOVA · Score',['','Sum of Squares','df','Mean Square','F','Sig.'],[['Between Groups','4.133','2','2.067','.925','.423'],['Within Groups','26.800','12','2.233','',''],['Total','30.933','14','','','']]);
+const T_GOF=spss('Test Statistics · Party',['','Value'],[['Chi-Square','16.000<sup>a</sup>'],['df','4'],['Asymp. Sig.','.003']],'a. 0 cells (0.0%) have expected frequencies less than 5. The minimum expected cell frequency is 10.0.');
+const T_XT=spss('Chi-Square Tests · Faculty × Party',['','Value','df','Asymptotic Significance (2-sided)'],[['Pearson Chi-Square','3.379<sup>a</sup>','8','.908'],['N of Valid Cases','50','','']],'a. 11 cells (73.3%) have expected count less than 5. The minimum expected count is .44.');
+const T_REL=spss('Reliability Statistics',['Cronbach’s Alpha','N of Items'],[['.781','8']]);
+
+const MCQ_EXTRA = [
+{id:'E01',t:'c1',ty:'Calculation',q:'What is the sample variance of 2, 4 and 6?',o:['4','2.67','2','8'],a:0,ex:'The mean is 4; squared deviations are 4, 0 and 4 (sum 8); divide by n − 1 = 2.',w:['s² = Σ(x − x̄)²/(n − 1)','s² = (4 + 0 + 4)/2','s² = 4 (so s = 2)'],ref:'PDF 16–19'},
+{id:'E02',t:'c1',ty:'Concept',q:'Which variable is continuous?',o:['Time taken to finish a test','Number of books borrowed','School type','Student ID number'],a:0,ex:'Time can take any value within a range. Books borrowed is a discrete count; school type and ID are categorical.',ref:'PDF 16–18'},
+{id:'E03',t:'c2',ty:'Scenario',q:'A researcher randomly selects 60 pupils from the district list, then tosses a coin to place each one in Method A or Method B. What is the coin toss?',o:['Random assignment','Random sampling','Stratified sampling','Systematic sampling'],a:0,ex:'Selecting the 60 from the list is random sampling; deciding who gets which method is random assignment, which makes this an experiment.',ref:'PDF 24–26'},
+{id:'E04',t:'c2',ty:'Concept',q:'Which variable is measured on an interval scale?',o:['Temperature in °C','Weight in kilograms','Class rank','Type of school'],a:0,ex:'°C has equal units but an arbitrary zero (0 °C is not “no temperature”). Weight is ratio, rank is ordinal and school type is nominal.',ref:'PDF 33–34'},
+{id:'E05',t:'c3',ty:'Calculation',q:'A register lists 2,000 students and you need a systematic sample of 100. What is the sampling interval k?',o:['20','100','200','2,000'],a:0,ex:'k = N/n. Pick a random start between 1 and 20, then take every 20th name.',w:['k = N / n','k = 2,000 / 100','k = 20'],ref:'PDF 42'},
+{id:'E06',t:'c3',ty:'Calculation',q:'For a proportion with 95% confidence (z = 1.96), p = 0.5 and margin of error 0.05, what sample size does n₀ = z²p(1 − p)/e² give?',o:['385','196','100','1,537'],a:0,ex:'n₀ = 3.8416 × 0.25 / 0.0025 = 384.16. Always round up.',w:['n₀ = z² p(1 − p) / e²','n₀ = (1.96)²(0.5)(0.5)/(0.05)² = 384.16','n₀ = 385'],ref:'PDF 37–40'},
+{id:'E07',t:'c3',ty:'Concept',q:'Which quantity describes how much sample means would vary from one random sample to the next?',o:['The standard error of the mean','The sample standard deviation','The range','The population mean'],a:0,ex:'SD describes spread of individual scores; SE describes the precision of an estimate across repeated samples.',ref:'PDF 49–51'},
+{id:'E08',t:'c4',ty:'Concept',q:'A distribution has a sharp peak and heavy tails (kurtosis greater than 3). What is it called?',o:['Leptokurtic','Mesokurtic','Platykurtic','Negatively skewed'],a:0,ex:'Leptokurtic: K > 3. Mesokurtic: about 3 (normal). Platykurtic: < 3, flatter.',ref:'PDF 57'},
+{id:'E09',t:'c4',ty:'Concept',q:'Test scores have a long tail to the right. How do the mean and median usually compare?',o:['Mean > median','Mean < median','Mean = median','The median cannot be found'],a:0,ex:'The few very high scores pull the mean up; the median is resistant to them.',ref:'PDF 56–57'},
+{id:'E10',t:'c4',ty:'Scenario',q:'The same 15 pupils rate their confidence (1–5) before and after a workshop. Which non-parametric test fits?',o:['Wilcoxon signed-rank','Mann–Whitney U','Kruskal–Wallis H','Chi-square goodness of fit'],a:0,ex:'Paired ordinal data: Wilcoxon signed-rank works on the ranked within-pupil differences.',ref:'PDF 58–60'},
+{id:'E11',t:'c5',ty:'SPSS output',tbl:T_ONE,q:'SPSS shows Sig. (2-tailed) = .000. How should you report it?',o:['p < .001','p = 0','p = .000, so H₀ is certainly false','Not significant'],a:0,ex:'SPSS rounds to three decimals. A p-value is never exactly zero, so report p < .001 (here p ≈ .0005).',ref:'PDF 76–77'},
+{id:'E12',t:'c5',ty:'SPSS output',tbl:T_ONE,q:'Using this output (book’s haemoglobin data), which conclusion is correct at α = .05?',o:['The mean is significantly below 12, and the 95% CI of the difference excludes 0','The mean is not different from 12 because t is negative','The mean is significantly above 12','The CI includes 0, so fail to reject H₀'],a:0,ex:'p < .001 and the CI (−4.34 to −1.76) lies entirely below 0, so the population mean is estimated to be 1.8 to 4.3 g/dl below 12.',ref:'PDF 74–77'},
+{id:'E13',t:'c5',ty:'SPSS output',tbl:T_IND,q:'Book Example 2 (variables X and Y). Which row do you read, and what do you conclude?',o:['Equal variances assumed: t(10) = 0.97, p = .356, not significant','Equal variances not assumed, because Levene’s F = .000','Equal variances assumed: p = 1.000, so the means are identical','Either row: p = .356 means a significant difference'],a:0,ex:'Levene’s Sig. = 1.000 > .05, so use the top row. p = .356 > .05: fail to reject H₀, matching the book’s hand calculation (t = 0.97 < 2.228).',ref:'PDF 80–81'},
+{id:'E14',t:'c5',ty:'SPSS output',q:'In an Independent Samples Test, Levene’s Sig. = .012. Which row should you read?',o:['Equal variances not assumed (Welch)','Equal variances assumed','Neither: switch to a paired t-test','The row with the smaller p-value'],a:0,ex:'Levene’s p < .05 suggests unequal variances, so read the bottom (Welch) row. Never pick a row by which p-value you prefer.',ref:'PDF 81'},
+{id:'E15',t:'c5',ty:'SPSS output',tbl:T_PAIR,q:'The paired output (book Exercise II) shows Mean = −.200 for “Test − Retest”. What does the negative sign mean?',o:['The retest mean was 0.2 points higher than the test mean','Scores fell by 0.2 points on the retest','The result is significant','The variances are unequal'],a:0,ex:'SPSS computes Test − Retest. Test mean 5.9, retest mean 6.1, so the difference is −0.2: retest slightly higher.',ref:'PDF 84–85'},
+{id:'E16',t:'c5',ty:'SPSS output',tbl:T_PAIR,q:'From the same paired output, what is the correct decision at α = .05?',o:['Fail to reject H₀: p = .619 and the CI includes 0','Reject H₀ because t is negative','Reject H₀ because the mean difference is not zero','The retest caused higher scores'],a:0,ex:'p = .619 > .05 and the CI (−1.079 to .679) contains 0: insufficient evidence of a mean change.',ref:'PDF 84–85'},
+{id:'E17',t:'c5',ty:'SPSS output',tbl:T_REL,q:'An 8-item motivation scale gives this output. How does the book’s guide classify it?',o:['Acceptable reliability','Excellent reliability','Questionable reliability','Unacceptable reliability'],a:0,ex:'.70–.79 is “acceptable” in the book’s guide (≥ .90 excellent, .80–.89 good, .60–.69 questionable).',ref:'PDF 72'},
+{id:'E18',t:'c5',ty:'Calculation',q:'A 4-item scale has item variances summing to 6 and total-score variance 15. What is Cronbach’s alpha?',o:['0.80','0.40','0.60','1.33'],a:0,ex:'α = [k/(k − 1)][1 − Σs²ᵢ/s²ₜₒₜₐₗ].',w:['α = [k/(k − 1)] × [1 − Σsᵢ²/s_total²]','α = (4/3) × (1 − 6/15) = (4/3)(0.6)','α = 0.80 (good)'],ref:'PDF 71–72'},
+{id:'E19',t:'c5',ty:'Calculation',q:'Using the t table, what is the two-tailed critical value at α = .05 with df = 9?',o:['2.262','1.833','2.228','2.821'],a:0,ex:'Row df = 9, two-tailed 5% column. 1.833 is one-tailed 5%; 2.228 is for df = 10.',ref:'PDF 109 (t table); used on PDF 76'},
+{id:'E20',t:'c6',ty:'SPSS output',tbl:T_ANOVA,q:'This is SPSS output for the book’s ANOVA exercise (PDF 96). How should it be reported?',o:['F(2, 12) = 0.93, p = .423: no significant difference','F(12, 2) = 0.93, p = .423','F(2, 14) = 2.07, p = .423','F(2, 12) = 0.93, p = .423: all three means differ'],a:0,ex:'Between df comes first, within df second. p > .05, so fail to reject equal means.',ref:'PDF 94–96'},
+{id:'E21',t:'c6',ty:'Calculation',tbl:T_ANOVA,q:'From this ANOVA table, what is η²?',o:['.134','.925','.154','.423'],a:0,ex:'η² = SS between / SS total. About 13% of the variance in scores is associated with group.',w:['η² = SS_B / SS_T','η² = 4.133 / 30.933','η² = 0.134'],ref:'PDF 95'},
+{id:'E22',t:'c6',ty:'SPSS output',q:'In one-way ANOVA output, Levene’s test gives p = .03. Following the book, which table should you interpret?',o:['The Welch ANOVA table','The standard ANOVA table','The Tukey table only','Descriptives only'],a:0,ex:'p < .05 means the equal-variance assumption is violated, so interpret the robust Welch ANOVA.',ref:'PDF 95'},
+{id:'E23',t:'c7',ty:'SPSS output',tbl:T_GOF,q:'SPSS output for the book’s party-preference data. What do you conclude at α = .05?',o:['Reject H₀: preferences are not equal across parties','Fail to reject H₀: preferences are equal','The test is invalid because expected counts are below 5','The parties cause the preferences'],a:0,ex:'χ²(4) = 16.0, p = .003 < .05. The footnote confirms no expected count below 5, so the approximation is fine.',ref:'PDF 99–101'},
+{id:'E24',t:'c7',ty:'SPSS output',tbl:T_XT,q:'Output for the faculty × party table. What is the main concern with this result?',o:['Too many small expected counts, so the asymptotic p may be inaccurate','The df should be 15','Pearson χ² cannot be below 5','The sample is too large'],a:0,ex:'73.3% of cells have E < 5 and the minimum is .44, far beyond the usual guideline. Treat p = .908 with caution.',ref:'PDF 101–106'},
+{id:'E25',t:'c7',ty:'SPSS output',q:'Your SPSS file has one row per faculty–party combination plus a “Count” column. What must you do before Crosstabs?',o:['Data → Weight Cases by Count','Transform → Compute a mean','Run Levene’s test','Delete the Count column'],a:0,ex:'Weighting tells SPSS that, for example, the Education × PDP row stands for 6 students, not 1.',ref:'PDF 100, 106'},
+{id:'E26',t:'c7',ty:'Calculation',q:'200 students; H₀ says 50% choose Arts, 30% Science and 20% Commerce. What is the expected count for Commerce?',o:['40','20','67','100'],a:0,ex:'Goodness of fit with specified proportions: E = N × p.',w:['E = N × p','E = 200 × 0.20','E = 40'],ref:'PDF 99–101'},
+{id:'E27',t:'c5',ty:'Scenario',q:'A study of 20,000 pupils finds a new app raises scores by 0.3 marks out of 100, p < .001. What is the best interpretation?',o:['Statistically significant, but the gain may be too small to matter in practice','A large, important effect because p is tiny','Not significant because 0.3 is small','The app definitely causes large gains'],a:0,ex:'Huge samples make tiny differences significant. Judge practical importance from the size of the effect, not from p.',ref:'PDF 68–69'}
+];
+
+/* Extra working and refined references for the pack's 60 questions. */
+const BANK_W = {
+ S06:['Relative frequency = f / N','= 24 / 80','= 0.30'],
+ S21:['n_h = n × (N_h / N)','= 100 × 0.30','= 30'],
+ S22:['SE = σ / √n','= 12 / √36 = 12 / 6','= 2'],
+ S23:['SE = √[p̂(1 − p̂)/n]','= √(0.60 × 0.40 / 100) = √0.0024','= 0.049'],
+ S25:['SE ∝ 1/√n','√100 / √25 = 10/5 = 2','SE is divided by 2 (halves)'],
+ S37:['Power = 1 − β','= 1 − 0.20','= 0.80'],
+ S39:['t = (x̄ − μ₀)/(s/√n)','= (8.95 − 12)/(1.802/3.162) = −3.05/0.570','= −5.35, df = 9'],
+ S40:['df = n₁ + n₂ − 2','= 12 + 12 − 2','= 22'],
+ S41:['t = (x̄₁ − x̄₂)/SE','= 2.83 / 1.0452','= 2.71'],
+ S43:['t = d̄ / (s_d/√n)','= 0.20 / (1.2293/3.162) = 0.20/0.3887','= 0.5145'],
+ S47:['df_B = k − 1, df_W = N − k','= 3 − 1, 15 − 3','= 2 and 12'],
+ S48:['F = MS_B / MS_W','= 2.0667 / 2.2333','= 0.925'],
+ S49:['SS_W = SS_T − SS_B','= 70 − 28','= 42'],
+ S51:['η² = SS_B / SS_T','= 20 / 100','= 0.20'],
+ S55:['E = (RT × CT)/GT','= 18 × 14 / 50','= 5.04'],
+ S56:['df = (r − 1)(c − 1)','= (3 − 1)(5 − 1)','= 8'],
+ S57:['E = N × p','= 40 × 0.10','= 4'],
+ S58:['(O − E)²/E','= (8 − 4)²/4 = 16/4','= 4']
+};
+const BANK_REF = {S13:'PDF 32–34',S14:'PDF 32–33',S15:'PDF 33–34',S16:'PDF 35, Q3',S17:'PDF 53, Q5 (I)',S18:'PDF 53, Q5 (II)',S19:'PDF 53, Q5 (III)',S20:'PDF 53, Q5 (V)',S21:'PDF 43–45',S22:'PDF 50, Example 2',S23:'PDF 51',S24:'PDF 47–48',S25:'PDF 49–51',S26:'PDF 46; PDF 53, Q6',S27:'PDF 56–58, 82',S28:'PDF 81',S29:'PDF 58–60',S30:'PDF 58–60',S33:'PDF 68–69',S34:'PDF 68–69',S35:'PDF 67',S36:'PDF 65–66',S37:'PDF 65–66',S38:'PDF 73–74',S39:'PDF 74–76',S40:'PDF 85, Exercise I',S41:'PDF 85, Exercise I',S42:'PDF 85, Exercise II',S43:'PDF 85, Exercise II',S44:'PDF 71–72',S45:'PDF 86–87',S46:'PDF 87–88',S47:'PDF 89',S48:'PDF 96, Q3',S49:'PDF 90',S50:'PDF 94–95',S51:'PDF 95',S52:'PDF 96, Q3',S53:'PDF 98–99',S54:'PDF 98–99, 106',S55:'PDF 103–104',S56:'PDF 105',S57:'PDF 107, Q2',S58:'PDF 99–100',S59:'PDF 107, Q2',S60:'Course note (Fisher’s exact test is not in the book)',S02:'PDF 19, Q5',S04:'PDF 15–17',S09:'PDF 21–22',S10:'PDF 22–24',S11:'PDF 24–26',S12:'PDF 24–26'};
+
+/* Worked solutions: every self-assessment / exercise question (kind 'SA') and the book's worked examples (kind 'EX').
+   given: HTML; parts: {l,q,h,s} where s is HTML or [[label, html], ...] steps. */
+const dt=(head,rows,cap='')=>`<div class="dtw"><table class="dt">${cap?`<caption>${cap}</caption>`:''}<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+const TUT = [
+/* ---------------- Chapter 1 · PDF 19 ---------------- */
+{n:'1.1',t:'c1',kind:'SA',page:'PDF 19',title:'Define statistical terminologies',stem:'Define the key statistical terms used in the chapter.',parts:[
+ {l:'a',q:'Define population, sample, parameter, statistic, variable and sampling error.',h:'Pair each “population” word with its “sample” partner.',s:[['Population','Every unit the study wants to describe (all students in a district).'],['Sample','The subset actually observed (the 300 students tested).'],['Parameter','A number describing the population: μ, σ, p.'],['Statistic','A number computed from the sample: x̄, s, p̂. It estimates the parameter.'],['Variable','A characteristic that varies between units (score, sex, age). A constant does not vary.'],['Sampling error','The difference between a statistic and its parameter caused by which units happened to be sampled (PDF 19).']]}]},
+{n:'1.2',t:'c1',kind:'SA',page:'PDF 19',title:'Descriptive vs inferential statistics',stem:'What is the major difference between descriptive and inferential statistics?',parts:[
+ {l:'a',q:'Explain the difference with an education example of each.',h:'Ask: does the conclusion go beyond the data in hand?',s:'<b>Descriptive</b> statistics summarise and present the data actually collected (tables, graphs, mean, SD); no conclusions go beyond those data. Example: “The mean mark of Form 2A was 61%.” <b>Inferential</b> statistics use a sample to draw conclusions about a population, using probability (estimates, confidence intervals, hypothesis tests). Example: “From 12 randomly chosen schools, we estimate the district mean is 58% ± 3%,” or “the new method raised scores significantly (p = .02).”'}]},
+{n:'1.3',t:'c1',kind:'SA',page:'PDF 19',title:'Steps of the data-analysis process',stem:'Explain the steps of the data analysis process.',parts:[
+ {l:'a',q:'List and explain the steps in order.',h:'From the question to the report: six steps.',s:[['1. Define','State the problem, objectives and target population; decide which variables matter.'],['2. Collect','Choose instruments and the sample; collect the data (primary or secondary).'],['3. Prepare','Edit, code and enter data; check for errors, outliers and missing values.'],['4. Organise','Tabulate and graph (frequency tables, bar charts, histograms).'],['5. Analyse','Compute descriptive statistics, then run the inferential test that fits the design.'],['6. Interpret & report','Answer the research question in context, with limitations.']]}]},
+{n:'1.4',t:'c1',kind:'SA',page:'PDF 19',title:'Bricks at an auction',stem:'A contractor can buy a lot of 5,000 used bricks. She wants the proportion that are cracked, but only has time to inspect 100.',parts:[
+ {l:'a',q:'Describe the population and the sample.',h:'Which bricks does she want to know about, and which does she actually check?',s:[['Population','All 5,000 bricks in the lot.'],['Sample','The 100 bricks she inspects.'],['Parameter','The proportion of all 5,000 bricks that are cracked.'],['Statistic','The proportion cracked among the 100 inspected (p̂), used to estimate it.']]}]},
+{n:'1.5',t:'c1',kind:'SA',page:'PDF 19',title:'Plus and minus grades survey',stem:'A university with 15,000 students wants the proportion favouring plus/minus grades (B⁺, B, B⁻). 200 students are interviewed.',parts:[
+ {l:'a',q:'What is the population of interest?',h:'Whose opinion does the senate want?',s:'All <b>15,000 students</b> at the university.'},
+ {l:'b',q:'What group constitutes the sample?',h:'Who was actually asked?',s:'The <b>200 students interviewed</b>. Their proportion in favour (p̂) estimates the population proportion.'}]},
+/* ---------------- Chapter 2 · PDF 34–35 ---------------- */
+{n:'2.1',t:'c2',kind:'SA',page:'PDF 34',title:'Categorical or numerical?',stem:'Classify each attribute as categorical or numerical; for numerical ones, say discrete or continuous.',parts:[
+ {l:'a',q:'Brand of computer purchased by a customer.',h:'Can you do arithmetic on it?',s:'<b>Categorical</b> (nominal): brands are labels.'},
+ {l:'b',q:'State (region) of birth for someone born in Tanzania.',h:'A place name.',s:'<b>Categorical</b> (nominal).'},
+ {l:'c',q:'Price of a textbook.',h:'Prices move in the smallest currency unit.',s:'<b>Numerical</b>. Strictly <b>discrete</b> (prices go up in whole shillings or cents), though many courses treat money as continuous. State your reasoning in the exam.'},
+ {l:'d',q:'Zip code (“think carefully”).',h:'Is the average of two zip codes meaningful?',s:'<b>Categorical</b> (nominal). It is written in digits, but the digits only label an area; arithmetic on them means nothing.'},
+ {l:'e',q:'Actual weight of coffee in a 1-lb can.',h:'Measured or counted?',s:'<b>Numerical, continuous</b>: weight can take any value in a range (e.g. 0.998 lb).'}]},
+{n:'2.2',t:'c2',kind:'SA',page:'PDF 34–35',title:'Motorcycle survey',stem:'For 100 recent motorcycle buyers, the survey recorded: gender, brand, number of previous motorcycles owned, telephone area code, weight of the motorcycle as equipped.',parts:[
+ {l:'a',q:'Which variables are categorical?',h:'Labels, including codes written in digits.',s:'<b>Gender, brand and telephone area code.</b>'},
+ {l:'b',q:'Which variables are discrete numerical?',h:'Which one is a count?',s:'<b>Number of previous motorcycles owned</b> (0, 1, 2 …). Weight is numerical but continuous.'}]},
+{n:'2.3',t:'c2',kind:'SA',page:'PDF 35',title:'Television and reading ability',stem:'Researchers analysed test results and TV-viewing habits of 1,700 children. Those who averaged more than two hours of TV a day before age 3 tended to score lower on reading and short-term memory.',parts:[
+ {l:'a',q:'Is this an observational study or an experiment?',h:'Did the researchers decide how much TV each child watched?',s:'<b>Observational.</b> The researchers recorded existing viewing habits; they did not assign viewing time.'},
+ {l:'b',q:'Can we conclude that watching two or more hours of TV causes lower reading scores?',h:'Think of a third factor that could affect both.',s:'<b>No.</b> The study shows an <b>association</b> only. Confounding variables could explain both, e.g. less reading at home, parents’ education, household income or time spent on other activities. Only a randomised experiment (practically and ethically hard here) could isolate cause.'}]},
+/* ---------------- Chapter 3 · PDF 50–54 ---------------- */
+{n:'3.1',t:'c3',kind:'SA',page:'PDF 53',title:'Define sampling',stem:'Define sampling.',parts:[
+ {l:'a',q:'Give a definition and say why it is used.',h:'Part, whole, conclusions.',s:'<b>Sampling</b> is selecting a subset of units from a population, using a stated procedure, so that their characteristics can be studied and used to draw conclusions about the whole population. It saves cost and time, allows closer supervision and more detail, and is the only option when the whole population is unavailable or testing destroys units (PDF 52).'}]},
+{n:'3.2',t:'c3',kind:'SA',page:'PDF 53',title:'Strategies for determining sample size',stem:'List and explain different strategies for determining sample size.',parts:[
+ {l:'a',q:'Explain the four strategies in the book.',h:'Census, imitation, tables, formulas.',s:[['Census','Study everyone when the population is small (e.g. under 200): no sampling error.'],['Similar studies','Use the sample size of comparable published studies, checking their design.'],['Published tables','Read n from tables for a given precision, confidence and variability (PDF 39–40: e.g. 95% confidence, p = 0.5, ±5%).'],['Formula','e.g. n₀ = z²p(1 − p)/e² = 385 for 95%, p = 0.5, e = 0.05; adjust for finite N.'],['Always','Inflate for expected non-response; bigger samples for subgroup analyses or cluster designs.']]}]},
+{n:'3.3',t:'c3',kind:'SA',page:'PDF 53',title:'Procedures for selecting samples',stem:'List and explain various procedures for selecting samples from the population.',parts:[
+ {l:'a',q:'Explain the probability designs.',h:'Four of them; each has a selection rule.',s:[['Simple random','Every member has an equal chance; draw by lottery or random numbers from the full list.'],['Systematic','Random start, then every k-th unit (k = N/n).'],['Stratified random','Divide into non-overlapping strata; draw randomly within every stratum (proportionate or disproportionate).'],['Cluster','Randomly choose whole groups (schools, classes); include all members (one-stage) or sample within (two-stage).']]},
+ {l:'b',q:'Explain the non-probability designs.',h:'Selection by access or judgement.',s:[['Convenience','Whoever is easiest to reach.'],['Purposive','Cases chosen deliberately because they are information-rich.'],['Quota','Fill set numbers per group, non-randomly.'],['Snowball','Participants refer others; useful for hard-to-reach groups.']]}]},
+{n:'3.4',t:'c3',kind:'SA',page:'PDF 53',title:'Central limit theorem and standard error',stem:'Explain the concept of the central limit theorem and the standard error.',fig:'sdse',parts:[
+ {l:'a',q:'State the central limit theorem.',h:'It is about the distribution of means, not of scores.',s:'For independent observations from a population with mean μ and finite SD σ, the sampling distribution of the sample mean x̄ approaches a <b>normal distribution</b> with mean μ and SD σ/√n as n grows, <b>whatever the shape of the population</b>. It lets us use normal/t methods for means of reasonably large samples.'},
+ {l:'b',q:'Explain the standard error.',h:'SD of a statistic across repeated samples.',s:'The <b>standard error</b> is the standard deviation of a statistic over repeated samples: it measures how precisely the statistic estimates the parameter. SE(x̄) = σ/√n (or s/√n); SE(p̂) = √[p̂(1 − p̂)/n]. Larger samples → smaller SE. In the book’s classroom game, 30 samples of 10 gave means with SD 3.01 mmHg vs the theoretical 9.4/√10 = 2.97; samples of 20 gave 2.07 vs 2.10 (PDF 50–51).'}]},
+{n:'3.5',t:'c3',kind:'SA',page:'PDF 53',title:'Name the sampling procedure',stem:'For each situation, state whether the procedure is simple random, stratified random, cluster, systematic or convenience sampling.',fig:'sampling',parts:[
+ {l:'I',q:'All freshmen take 1 of 30 seminar sections; 4 sections are chosen at random and all students in them are included.',h:'Whole groups chosen, everyone inside.',s:'<b>Cluster sampling</b> (one-stage): the sections are clusters.'},
+ {l:'II',q:'50 faculty from the faculty list, 100 students from the student list and 30 staff from the staff list are randomly selected.',h:'Random picks within every group.',s:'<b>Stratified random sampling</b>: faculty, students and staff are strata, each sampled randomly.'},
+ {l:'III',q:'A researcher uses the 85 students in his own Psychology 101 class.',h:'Why these students?',s:'<b>Convenience sampling</b>: chosen because they are easy to reach.'},
+ {l:'IV',q:'Each senior’s name goes on a slip in a box; 10 slips are drawn after mixing.',h:'Lottery from the full list.',s:'<b>Simple random sampling.</b>'},
+ {l:'V',q:'The 24th person through the door is selected, then every 50th person after that.',h:'Fixed interval.',s:'<b>Systematic sampling</b> (k = 50). Strictly the start should be random between 1 and 50; a chosen start of 24 is fine if it was picked at random.'}]},
+{n:'3.6',t:'c3',kind:'SA',page:'PDF 53',title:'Why avoid convenience samples',stem:'Briefly explain why it is advisable to avoid convenience samples.',parts:[
+ {l:'a',q:'Explain.',h:'Who gets left out?',s:'People who are easy to reach usually differ systematically from those who are not (e.g. one lecturer’s class, students in the library). The sample is then <b>biased</b>, selection probabilities are unknown, and no standard error can be justified, so results cannot be generalised to the population. A larger convenience sample does not fix this bias.'}]},
+{n:'3.7',t:'c3',kind:'SA',page:'PDF 54',title:'Stratifying a textbook-spending survey',stem:'Officers at the Muslim University of Morogoro want the average amount students spend on textbooks each term. Is each stratification worthwhile?',parts:[
+ {l:'a',q:'Strata by class standing (first, second, third year).',h:'Do years differ in textbook needs?',s:'<b>Worthwhile.</b> Spending probably differs by year (different courses and book lists), so strata are internally similar and stratifying improves precision.'},
+ {l:'b',q:'Strata by field: education, law & sharia, business, other.',h:'Do fields use different books?',s:'<b>Worthwhile.</b> Fields differ in the number and price of required books, so this should reduce variability within strata.'},
+ {l:'c',q:'Strata by first letter of last name (A–E, F–K, …).',h:'Is surname related to spending?',s:'<b>Not worthwhile.</b> Surname initial has no plausible link to spending, so it would not make strata more homogeneous; it adds work without improving precision.'}]},
+{n:'3.E1',t:'c3',kind:'EX',page:'PDF 50',title:'Standard error of the mean (Examples 1–3)',stem:'Book examples on the SE of the mean.',given:'<b>Example 1</b>: n = 8, mean 40, SD 3 · <b>Example 2</b>: n = 36, mean 70, SD 12 · <b>Example 3</b>: population of 250 blood pressures, σ = 9.4 mmHg; samples of 10 and of 20.',parts:[
+ {l:'1',q:'Example 1: find the SE of the mean.',h:'s/√n.',s:[['Formula','SE = s/√n'],['Substitute','3/√8 = 3/2.828'],['Answer','<b>SE ≈ 1.06</b>']]},
+ {l:'2a',q:'Example 2(a): calculate the SEM.',h:'√36 = 6.',s:[['Substitute','SE = 12/√36 = 12/6'],['Answer','<b>SE = 2 marks</b>']]},
+ {l:'2b',q:'Example 2(b): what does the SEM tell us about the mean?',h:'Think of repeating the sample many times.',s:'If many random samples of 36 were taken, their means would typically differ from the true school mean by about <b>2 marks</b>. So the sample mean of 70 is a fairly precise estimate (roughly 70 ± 4 for 95%).'},
+ {l:'3',q:'Example 3: compare the theoretical SE with the classroom results.',h:'σ/√10 and σ/√20.',s:[['n = 10','9.4/√10 = <b>2.97 mmHg</b> vs observed SD of 30 sample means 3.01'],['n = 20','9.4/√20 = <b>2.10 mmHg</b> vs observed 2.07'],['Lesson','Theory matches the game, and doubling n reduced the SE by a factor of √2.']]}]},
+{n:'3.E2',t:'c3',kind:'EX',page:'PDF 51–52',title:'Standard error of a proportion',stem:'Book example (60 of 100 passed) and the practice question that follows it (40 of 100 prefer online learning).',parts:[
+ {l:'a',q:'60 of 100 students passed. Find p̂ and its SE.',h:'p̂ = 60/100.',s:[['p̂','60/100 = 0.60'],['SE','√(0.60 × 0.40/100) = √0.0024'],['Answer','<b>SE = 0.049</b> (about ±4.9 percentage points)']]},
+ {l:'b',q:'40 of 100 prefer online learning: calculate the sample proportion.',h:'Count ÷ total.',s:'p̂ = 40/100 = <b>0.40</b>.'},
+ {l:'c',q:'Compute the standard error of that proportion.',h:'Same formula; note p̂(1 − p̂) is the same as for 0.60.',s:[['SE','√(0.40 × 0.60/100) = √0.0024'],['Answer','<b>SE = 0.049</b>, identical to part (a) because 0.4 × 0.6 = 0.6 × 0.4']]}]},
+/* ---------------- Chapter 4 · PDF 60 ---------------- */
+{n:'4.1',t:'c4',kind:'SA',page:'PDF 60',title:'Eight parametric and non-parametric statistics',stem:'List eight types of parametric and non-parametric statistics.',parts:[
+ {l:'a',q:'List them.',h:'Four of each, matched in pairs.',s:dt(['Parametric','Non-parametric partner'],[['One-sample t-test','Wilcoxon signed-rank (one sample) / sign test'],['Independent t-test','Mann–Whitney U'],['Paired t-test','Wilcoxon signed-rank'],['One-way ANOVA','Kruskal–Wallis H'],['Pearson r','Spearman ρ (rank difference)'],['Repeated-measures ANOVA','Friedman test'],['—','Chi-square (counts)'],['—','Median test; Kendall’s W (concordance)']])+'<p style="margin:8px 0 0">The book’s non-parametric list (PDF 60): chi-square, Mann–Whitney U, rank-difference methods (ρ and T), coefficient of concordance (W), median test, Kruskal–Wallis H, Friedman.</p>'}]},
+{n:'4.2',t:'c4',kind:'SA',page:'PDF 60',title:'Assumptions of parametric tests',stem:'What are the major assumptions of parametric tests?',parts:[
+ {l:'a',q:'State them.',h:'Scale, independence, normality, equal variance, outliers.',s:[['Scale','Dependent variable measured at interval or ratio level.'],['Independence','Each observation is independent (for paired tests, the pairs are).'],['Normality','Scores roughly normal within each group (for paired t, the differences); matters most for small samples.'],['Equal variances','Groups have similar variances (pooled t, classical ANOVA); check with Levene.'],['Outliers','No extreme outliers distorting the mean.'],['Sampling','Random sampling or random assignment.']]}]},
+{n:'4.3',t:'c4',kind:'SA',page:'PDF 60',title:'Importance in education',stem:'Use your own words to explain the importance of parametric and non-parametric tests in education.',parts:[
+ {l:'a',q:'Explain.',h:'What decisions do teachers and planners make with them?',s:'<b>Parametric</b> tests (t, ANOVA) let researchers compare mean achievement between methods, schools or before/after a programme with good power, when scores are interval and assumptions hold, e.g. testing whether a new reading method improves mean scores. <b>Non-parametric</b> tests let them analyse the many education variables that are ordinal or categorical (Likert ratings, ranks, pass/fail, school type) or small, skewed samples, e.g. chi-square for gender × subject choice, Mann–Whitney for satisfaction ratings. Choosing correctly gives valid evidence for decisions on curriculum, teaching and policy.'}]},
+/* ---------------- Chapter 5 · PDF 74–85 ---------------- */
+{n:'5.I',t:'c5',kind:'SA',page:'PDF 85',title:'Two independent samples (summary data)',stem:'Two independent samples from populations with the same variance. Estimate Student’s t and report at the 0.05 level.',given:dt(['','Group 1','Group 2'],[['Mean','21.64','18.81'],['SD (printed as σ)','2.60','2.52'],['n','12','12']]),parts:[
+ {l:'a',q:'State the hypotheses and choose the test.',h:'Two unrelated groups, equal variances stated.',s:[['H₀','μ₁ = μ₂'],['H₁','μ₁ ≠ μ₂ (two-tailed)'],['Test','Pooled independent-samples t: two independent groups, quantitative outcome, equal variances given in the question'],['Assumptions','Independent random samples; roughly normal scores; equal variances (s₁ and s₂ are very similar)'],['Note','The book writes σ, but these are sample SDs, which is why t (not z) is used.']]},
+ {l:'b',q:'Compute t and df.',h:'Pool the variances first.',s:[['Pooled variance','s<sub>p</sub>² = [11(2.60²) + 11(2.52²)]/22 = (74.36 + 69.854)/22 = 6.5552'],['SE','√[6.5552(1/12 + 1/12)] = √1.0925 = 1.0452'],['t','(21.64 − 18.81)/1.0452 = 2.83/1.0452 = <b>2.708</b>'],['df','12 + 12 − 2 = <b>22</b>']]},
+ {l:'c',q:'Report the result at α = .05.',h:'Critical t for df 22, two-tailed .05 is 2.074.',s:[['Critical value','t<sub>crit</sub> = 2.074; 2.708 > 2.074'],['p-value','p ≈ .013'],['Decision','<b>Reject H₀.</b>'],['Interpretation','The population means differ significantly: Group 1 is higher by 2.83 units (95% CI 0.66 to 5.00), t(22) = 2.71, p = .013.']]}]},
+{n:'5.II',t:'c5',kind:'SA',page:'PDF 85',title:'Test and retest (paired)',stem:'A teacher gave a test to 10 students and the same test two weeks later.',fig:'paired',given:dt(['Student','1','2','3','4','5','6','7','8','9','10'],[['Test','6','5','6','7','8','5','4','3','6','9'],['Retest','8','6','6','5','9','6','5','3','5','8'],['d = R − T','2','1','0','−2','1','1','1','0','−1','−1']]),parts:[
+ {l:'a',q:'State hypotheses and choose the test.',h:'Same students twice.',s:[['H₀','μ<sub>d</sub> = 0 (no mean change)'],['H₁','μ<sub>d</sub> ≠ 0 (two-tailed; the book gives no direction or α, so α = .05)'],['Test','Paired-samples t: the same 10 students measured twice'],['Assumptions','Pairs independent of each other; differences roughly normal (no extreme differences here)']]},
+ {l:'b',q:'Compute the paired t.',h:'Work with the differences d.',s:[['Σd, Σd²','Σd = 2; Σd² = 4+1+0+4+1+1+1+0+1+1 = 14; d̄ = 0.20'],['s<sub>d</sub>','√[(14 − 2²/10)/9] = √(13.6/9) = 1.2293'],['SE','1.2293/√10 = 0.3887'],['t','0.20/0.3887 = <b>0.514</b>, df = 9']]},
+ {l:'c',q:'Decide and interpret.',h:'t<sub>crit</sub> (df 9, two-tailed .05) = 2.262.',s:[['Compare','0.514 < 2.262; p ≈ .619'],['Decision','<b>Fail to reject H₀.</b>'],['Interpretation','Retest mean 6.1 vs test mean 5.9: the 0.2-point rise is not significant; the scores are consistent over two weeks.'],['SPSS reading','Pair 1 “Test − Retest”: Mean −.200, t = −.514, df 9, Sig. (2-tailed) .619; 95% CI −1.079 to .679 includes 0. The sign flips because SPSS subtracts in the order you entered the pair.']]}]},
+{n:'5.E1',t:'c5',kind:'EX',page:'PDF 74–77',title:'One-sample t: haemoglobin vs 12 g/dl',stem:'Haemoglobin (g/dl) for 10 patients. Does the mean differ from the population value 12? α = .05.',fig:'ttail',given:dt(['x'],[['10.5, 9, 6.5, 8, 11, 7, 7.5, 8.5, 9.5, 12']]),parts:[
+ {l:'a',q:'Set up the test.',h:'One group vs a fixed value.',s:[['H₀','μ = 12'],['H₁','μ ≠ 12'],['Test','One-sample t (σ unknown)'],['Assumptions (book)','Interval/ratio DV; independent observations; no significant outliers; approximately normal']]},
+ {l:'b',q:'Compute.',h:'Mean, Σ(x − x̄)², s, then t.',s:[['Mean','89.5/10 = 8.95'],['s','√(29.225/9) = 1.802'],['t','(8.95 − 12)/(1.802/√10) = −3.05/0.570 = <b>−5.352</b>, df 9']]},
+ {l:'c',q:'Decide, then read the SPSS output.',h:'Compare |t| with 2.262.',s:[['Decision','|−5.352| > 2.262; p ≈ .0005 → <b>reject H₀</b>'],['Interpretation','The patients’ mean is significantly lower than 12 g/dl, by about 3 g/dl (95% CI 1.76 to 4.34 below).'],['SPSS','One-Sample Test: t = −5.352, df 9, Sig. .000 → write p < .001; CI of the difference −4.339 to −1.761 (excludes 0).']]}]},
+{n:'5.E2',t:'c5',kind:'EX',page:'PDF 80–81',title:'Independent t from raw data (variables X and Y)',stem:'Investigate whether X and Y differ in their means. α = .05.',given:dt(['X','10','8','7','6','6','5'],[['Y','8','7','7','6','5','3']]),parts:[
+ {l:'a',q:'Set up and compute.',h:'Means 7 and 6; Σ(x − x̄)² = Σ(y − ȳ)² = 16.',s:[['H₀ / H₁','μ<sub>X</sub> = μ<sub>Y</sub> / μ<sub>X</sub> ≠ μ<sub>Y</sub>'],['Pooled SD','√[(16 + 16)/(6 + 6 − 2)] = √3.2 = 1.79'],['SE of difference','√(0.73² + 0.73²) = 1.03 (book’s route); exactly √[3.2(1/6 + 1/6)] = 1.033'],['t','(7 − 6)/1.03 = <b>0.97</b>, df = 10']]},
+ {l:'b',q:'Decide and read SPSS.',h:'t<sub>crit</sub>(10) = 2.228.',s:[['Decision','0.97 < 2.228, p = .356 → <b>fail to reject H₀</b>'],['Interpretation','No significant difference between the means of X and Y.'],['SPSS','Levene F = .000, Sig. 1.000 (> .05) → read “Equal variances assumed”: t(10) = .968, Sig. .356, 95% CI −1.30 to 3.30 (includes 0).']]}]},
+{n:'5.E3',t:'c5',kind:'EX',page:'PDF 83–84',title:'Paired t: blood pressure before and after treatment',stem:'Blood pressure of 8 patients before and after treatment.',given:dt(['Before','180','200','230','240','170','190','200','165'],[['After','140','145','150','155','120','130','140','130'],['d = B − A','40','55','80','85','50','60','60','35']]),parts:[
+ {l:'a',q:'Compute the paired t.',h:'Σd = 465, Σd² = 29,175.',s:[['H₀ / H₁','μ<sub>d</sub> = 0 / μ<sub>d</sub> ≠ 0'],['d̄','465/8 = 58.125'],['s<sub>d</sub>','√[(29,175 − 465²/8)/7] = √306.70 = 17.51'],['SE','17.51/√8 = 6.192'],['t','58.125/6.192 = <b>9.39</b>, df = 7']]},
+ {l:'b',q:'Decide.',h:'t<sub>crit</sub>(7) = 2.365 (book: 2.36).',s:[['Decision','9.39 > 2.365, p < .001 → <b>reject H₀</b>'],['Interpretation','Blood pressure fell significantly after treatment, by about 58 mmHg on average (95% CI 43.5 to 72.8).']]}]},
+/* ---------------- Chapter 6 · PDF 90–96 ---------------- */
+{n:'6.1',t:'c6',kind:'SA',page:'PDF 95',title:'Describe the analysis of variance',stem:'Describe the analysis of variance.',parts:[
+ {l:'a',q:'Describe ANOVA.',h:'Split the variation; compare two mean squares.',s:'One-way ANOVA tests whether the means of <b>three or more independent groups</b> differ on one quantitative outcome. Total variation (SS<sub>T</sub>) is partitioned into variation <b>between</b> group means (SS<sub>B</sub>, df k − 1) and <b>within</b> groups (SS<sub>W</sub>, df N − k). F = MS<sub>B</sub>/MS<sub>W</sub>; under H₀ (all μ equal) F follows the F distribution with (k − 1, N − k) df, and a large F leads to rejecting H₀. It avoids the inflated Type I error of many t-tests; a significant F is followed by post hoc tests (Tukey).'}]},
+{n:'6.2',t:'c6',kind:'SA',page:'PDF 95',title:'Assumptions of ANOVA',stem:'Write short notes on the assumptions of ANOVA.',parts:[
+ {l:'a',q:'Assumption of normality.',h:'Within each group.',s:'Scores (residuals) within each group are approximately normally distributed. ANOVA is fairly robust with moderate, equal group sizes; check histograms or Q–Q plots, and consider Kruskal–Wallis for small, skewed groups.'},
+ {l:'b',q:'Assumption of randomness.',h:'Comes from the design.',s:'Participants are randomly sampled and/or randomly assigned to groups, and observations are independent (one student’s score does not influence another’s; each person is in one group only).'},
+ {l:'c',q:'Assumption of homogeneity of variance.',h:'Levene’s test.',s:'The population variances of the groups are equal. Check with Levene’s test (p > .05 consistent with equality). If violated, use the Welch ANOVA and Games–Howell post hoc (PDF 95).'}]},
+{n:'6.3',t:'c6',kind:'SA',page:'PDF 96',title:'Three randomly formed groups',stem:'Are the sets of scores significantly different? α = .05.',fig:'anova',given:dt(['X₁','X₂','X₃'],[['2','2','3'],['4','3','3'],['3','4','3'],['4','5','5'],['2','6','7']]),parts:[
+ {l:'a',q:'Hypotheses and test.',h:'Three independent groups.',s:[['H₀','μ₁ = μ₂ = μ₃'],['H₁','At least one population mean differs'],['Test','One-way ANOVA (one factor, 3 independent groups, quantitative scores)']]},
+ {l:'b',q:'Compute the sums of squares.',h:'Group sums 15, 20, 21; ΣΣx = 56; ΣΣx² = 240.',s:[['Means','3.0, 4.0, 4.2; grand mean 56/15 = 3.733'],['Correction','56²/15 = 209.067'],['SS<sub>B</sub>','15²/5 + 20²/5 + 21²/5 − 209.067 = 213.2 − 209.067 = <b>4.133</b>'],['SS<sub>W</sub>','240 − 213.2 = <b>26.8</b> (= 4.0 + 10.0 + 12.8 within each group)'],['SS<sub>T</sub>','240 − 209.067 = 30.933']]},
+ {l:'c',q:'Complete the ANOVA table and decide.',h:'df 2 and 12; F<sub>crit</sub>(2, 12) = 3.89.',s:dt(['Source','SS','df','MS','F'],[['Between','4.133','2','2.067','0.925'],['Within','26.800','12','2.233',''],['Total','30.933','14','',''] ])+steps([['Compare','0.925 < 3.885; p = .423'],['Decision','<b>Fail to reject H₀</b>: no significant difference among the three groups.'],['Effect size','η² = 4.133/30.933 = 0.13'],['Check','Levene’s test p = .38, so equal variances are reasonable.']])}]},
+{n:'6.E1',t:'c6',kind:'EX',page:'PDF 90–94',title:'Teaching methods A, B and C (18 students)',stem:'Test at .05 that teaching method has no significant influence on academic performance.',given:dt(['Method A','Method B','Method C'],[['3','4','1'],['4','3','1'],['2','3','3'],['5','5','2'],['4','7','3'],['6','2','4']]),parts:[
+ {l:'a',q:'Compute SS<sub>B</sub>, SS<sub>W</sub> and SS<sub>T</sub>.',h:'ΣA = ΣB = 24, ΣC = 14; ΣA² = 106, ΣB² = 112, ΣC² = 40.',s:[['Correction','62²/18 = 213.56'],['SS<sub>B</sub>','(24² + 24² + 14²)/6 − 213.56 = 224.67 − 213.56 = 11.11'],['SS<sub>W</sub>','258 − 224.67 = 33.33'],['SS<sub>T</sub>','258 − 213.56 = 44.44 ✓ (= 11.11 + 33.33)']]},
+ {l:'b',q:'F, decision and interpretation.',h:'df 2 and 15.',s:[['MS','MS<sub>B</sub> = 5.56; MS<sub>W</sub> = 33.33/15 = 2.22'],['F','5.56/2.22 = <b>2.50</b> (the book’s divisor “2.963” is a typo)'],['Critical','F<sub>.05</sub>(2, 15) = 3.68; p = .116'],['Decision','<b>Fail to reject H₀</b>: teaching method did not significantly affect performance (η² = .25, so the sample difference is not trivial; a larger study might detect it).']]}]},
+/* ---------------- Chapter 7 · PDF 99–107 ---------------- */
+{n:'7.1',t:'c7',kind:'SA',page:'PDF 107',title:'Goodness of fit vs contingency chi-square',stem:'(a) What is the chi-square test of goodness of fit? (b) Differentiate between a goodness of fit test and a contingency chi-square test.',parts:[
+ {l:'a',q:'What is the goodness-of-fit test?',h:'One variable, a stated distribution.',s:'It tests whether the observed counts in the categories of <b>one</b> categorical variable agree with the counts expected under a stated distribution (equal, or given proportions). E = N × p; χ² = Σ(O − E)²/E; df = k − 1.'},
+ {l:'b',q:'Differentiate the two tests.',h:'How many variables? Where does E come from?',s:dt(['','Goodness of fit','Contingency (independence)'],[['Variables','One','Two, cross-tabulated'],['Question','Do counts match a stated distribution?','Are the two variables associated?'],['Expected','E = N × p<sub>i</sub>','E = RT × CT / GT'],['df','k − 1','(r − 1)(c − 1)'],['SPSS','Nonparametric → Legacy → Chi-square','Descriptive Statistics → Crosstabs']])}]},
+{n:'7.2',t:'c7',kind:'SA',page:'PDF 107',title:'Ages 11–20: is the distribution uniform?',stem:'Test whether the observed frequencies differ significantly from those expected under a uniform distribution (α = .05 assumed; not given).',fig:'oe',given:dt(['Age','11','12','13','14','15','16','17','18','19','20'],[['O','2','3','5','8','8','6','4','2','1','1']]),parts:[
+ {l:'a',q:'Hypotheses and expected counts.',h:'N = 40 spread over 10 ages.',s:[['H₀','Ages are uniformly distributed (each p = 0.10)'],['H₁','They are not'],['Expected','E = 40 × 0.10 = <b>4</b> in every cell'],['df','10 − 1 = 9']]},
+ {l:'b',q:'Compute χ².',h:'(O − 4)²/4 for each age.',s:[['Contributions','1, 0.25, 0.25, 4, 4, 1, 0, 1, 2.25, 2.25'],['χ²','<b>16.00</b>, df = 9'],['Critical','χ²<sub>.05</sub>(9) = 16.919; p ≈ .067']]},
+ {l:'c',q:'Decide, and comment on the small expected counts.',h:'Every E is 4: below what guideline?',s:[['Decision','16.00 < 16.919 → <b>fail to reject H₀</b> at .05 (just). The data do not give significant evidence against a uniform age distribution, although the peak at 14–15 is clear.'],['Small E','All 10 expected counts are 4, i.e. 100% of cells have E < 5, breaking the usual “no more than 20% below 5” guideline, so the χ² approximation may be inaccurate.'],['Check','An exact multinomial simulation (400,000 samples) gives p ≈ .069, the same decision. Merging adjacent ages would also raise E (e.g. five 2-year bands, E = 8).']]}]},
+{n:'7.E1',t:'c7',kind:'EX',page:'PDF 99–100',title:'Five political parties (goodness of fit)',stem:'Preferences of 50 students. Analyse at the 5% level.',given:dt(['Party','PDP','APC','Labour','APGA','AD'],[['O','18','10','14','6','2'],['E','10','10','10','10','10']]),parts:[
+ {l:'a',q:'Compute and decide.',h:'E = 50/5.',s:[['H₀','Equal preference for all five parties'],['χ²','6.4 + 0 + 1.6 + 1.6 + 6.4 = <b>16.0</b>, df = 4'],['Critical','9.49 (book prints “5% (0.5)”: read 0.05); p = .003'],['Decision','<b>Reject H₀</b>: preferences are not equal; PDP and AD contribute most (6.4 each).'],['SPSS','Weight cases by frequency → Nonparametric Tests → Legacy Dialogs → Chi-square, “All categories equal”. Output: χ² = 16.000, df 4, Asymp. Sig. .003.']]}]},
+{n:'7.E2',t:'c7',kind:'EX',page:'PDF 101–106',title:'Faculty × party (contingency)',stem:'Are students’ party affiliations associated with their faculty? 5% level. Tap any cell in the table below to see its expected count and contribution.',fig:'chi',parts:[
+ {l:'a',q:'Expected counts and χ².',h:'E = RT × CT/50; e.g. Education × PDP = 18 × 18/50.',s:[['Example E','Education × Labour: 18 × 14/50 = 5.04'],['χ²','Σ(O − E)²/E over 15 cells = <b>3.379</b>'],['df','(3 − 1)(5 − 1) = 8; critical 15.51; p = .908']]},
+ {l:'b',q:'Decide, and check the assumptions.',h:'Count the cells with E < 5.',s:[['Decision','3.379 < 15.51 → <b>fail to reject H₀</b>: no significant evidence of association.'],['Caution','11 of 15 cells (73%) have E < 5 and 3 have E < 1 (min 0.44), so the asymptotic p is unreliable. Better: an exact (Fisher–Freeman–Halton) or Monte Carlo test, or merging small parties if that makes sense. “Not significant” does not prove independence.'],['Typos','Cell 13’s O − E is −1.08, not −2.28 as printed; the total is unaffected.'],['SPSS','Weight cases → Crosstabs (Row: Faculty, Column: Party) → Statistics: Chi-square; Cells: Observed + Expected. Read “Pearson Chi-Square” 3.379, df 8, Asymptotic Sig. .908, and the footnote “11 cells (73.3%) have expected count less than 5”.']]}]}
+];
+
+/* Original teaching diagrams, drawn from the book's own data. */
+const FIG = {};
+const T = (x,y,s,o='') => `<text x="${x}" y="${y}" ${o}>${s}</text>`;
+const C = {navy:'#1e3a5f',ink:'#1e293b',mute:'#5b6777',line:'#cbd5e1',sky:'#e0f2fe',skyD:'#075985',skyM:'#7dd3fc',mint:'#dcfce7',mintD:'#166534',mintM:'#86efac',yel:'#fef9c3',yelD:'#854d0e',yelM:'#facc15',pink:'#fce7f3',pinkD:'#9d174d',pinkM:'#f9a8d4',lav:'#ede9fe',lavD:'#5b21b6',lavM:'#c4b5fd',teal:'#ccfbf1',tealD:'#115e59',tealM:'#5eead4',peach:'#ffedd5',peachD:'#9a3412',peachM:'#fdba74'};
+const AR = id => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.navy}"/></marker></defs>`;
+
+FIG.workflow = () => {
+ const st=[['1','Define the','question',C.sky,C.skyD],['2','Collect','the data',C.mint,C.mintD],['3','Clean','& code',C.yel,C.yelD],['4','Tabulate','& graph',C.pink,C.pinkD],['5','Analyse','& test',C.lav,C.lavD],['6','Interpret','& report',C.teal,C.tealD]];
+ const pos=[[14,20],[144,20],[274,20],[274,128],[144,128],[14,128]];
+ return `<svg viewBox="0 0 400 214" role="img" aria-label="Six-step data analysis workflow: define the question, collect data, clean and code, tabulate and graph, analyse and test, interpret and report.">${AR('wa')}
+ ${st.map((s,i)=>{const [x,y]=pos[i];return `<rect x="${x}" y="${y}" width="112" height="66" rx="14" fill="${s[3]}"/><circle cx="${x+18}" cy="${y+18}" r="11" fill="${s[4]}"/>${T(x+18,y+23,s[0],`text-anchor="middle" fill="#fff" font-weight="800" font-size="13"`)}${T(x+58,y+38,s[1],`text-anchor="middle" fill="${s[4]}" font-weight="800" font-size="14"`)}${T(x+58,y+56,s[2],`text-anchor="middle" fill="${s[4]}" font-weight="800" font-size="14"`)}`}).join('')}
+ <g stroke="${C.navy}" stroke-width="2.2" fill="none"><path d="M128 53h12" marker-end="url(#wa)"/><path d="M258 53h12" marker-end="url(#wa)"/><path d="M330 88v36" marker-end="url(#wa)"/><path d="M272 161h-12" marker-end="url(#wa)"/><path d="M142 161h-12" marker-end="url(#wa)"/></g>
+ ${T(200,208,'Explore for patterns · confirm set hypotheses',`text-anchor="middle" fill="${C.mute}" font-size="11.5"`)}</svg>`};
+
+FIG.scales = () => {
+ const rows=[['Nominal','school type, ID',[0,0,0],C.sky,C.skyD,'nom'],['Ordinal','class rank, Likert item',[1,0,0],C.mint,C.mintD,'ord'],['Interval','°C, test score',[1,1,0],C.yel,C.yelD,'int'],['Ratio','minutes, weight',[1,1,1],C.pink,C.pinkD,'rat']];
+ const ill=(k,x,y,d)=>{
+  if(k==='nom')return `<circle cx="${x+14}" cy="${y+26}" r="10" fill="#fff" stroke="${d}" stroke-width="2"/><rect x="${x+34}" y="${y+16}" width="20" height="20" rx="3" fill="#fff" stroke="${d}" stroke-width="2"/><path d="M${x+74} ${y+15}l11 21h-22z" fill="#fff" stroke="${d}" stroke-width="2"/>`;
+  if(k==='ord')return `<rect x="${x+4}" y="${y+26}" width="22" height="18" fill="${d}" opacity=".55"/><rect x="${x+30}" y="${y+8}" width="22" height="36" fill="${d}"/><rect x="${x+56}" y="${y+32}" width="22" height="12" fill="${d}" opacity=".35"/>${T(x+15,y+22,'2',`text-anchor="middle" font-size="11" font-weight="800" fill="${d}"`)}${T(x+41,y+6,'1',`text-anchor="middle" font-size="11" font-weight="800" fill="${d}"`)}${T(x+67,y+28,'3',`text-anchor="middle" font-size="11" font-weight="800" fill="${d}"`)}`;
+  if(k==='int')return `<path d="M${x+2} ${y+30}h84" stroke="${d}" stroke-width="2"/>${[-10,0,10,20,30].map((v,i)=>`<path d="M${x+6+i*19} ${y+24}v12" stroke="${d}" stroke-width="2"/>${T(x+6+i*19,y+50,v,`text-anchor="middle" font-size="10.5" fill="${d}" font-weight="700"`)}`).join('')}${T(x+44,y+16,'0 °C ≠ none',`text-anchor="middle" font-size="10.5" fill="${d}" font-weight="800"`)}`;
+  return `<path d="M${x+6} ${y+30}h80" stroke="${d}" stroke-width="2"/>${[0,15,30,45,60].map((v,i)=>`<path d="M${x+6+i*19} ${y+24}v12" stroke="${d}" stroke-width="${i?2:3.5}"/>${T(x+6+i*19,y+50,v,`text-anchor="middle" font-size="10.5" fill="${d}" font-weight="700"`)}`).join('')}${T(x+44,y+16,'0 = none',`text-anchor="middle" font-size="10.5" fill="${d}" font-weight="800"`)}`};
+ return `<svg viewBox="0 0 400 300" role="img" aria-label="Four measurement scales. Nominal: labels only. Ordinal: order but unequal gaps. Interval: order and equal gaps, arbitrary zero. Ratio: order, equal gaps and a true zero.">
+ ${[['Order',''],['Equal','gaps'],['True','zero']].map((h,i)=>T(298+i*40,h[1]?12:20,h[0],`text-anchor="middle" font-size="10.5" font-weight="800" fill="${C.mute}"`)+(h[1]?T(298+i*40,24,h[1],`text-anchor="middle" font-size="10.5" font-weight="800" fill="${C.mute}"`):'')).join('')}
+ ${rows.map((r,i)=>{const y=30+i*67;return `<rect x="4" y="${y}" width="392" height="60" rx="12" fill="${r[3]}"/>${T(16,y+26,r[0],`font-weight="800" font-size="15" fill="${r[4]}"`)}${T(16,y+46,r[1],`font-size="12" fill="${C.ink}"`)}${ill(r[5],170,y+4,r[4])}
+  ${r[2].map((v,j)=>`<circle cx="${298+j*40}" cy="${y+30}" r="11" fill="${v?r[4]:'#fff'}" stroke="${r[4]}" stroke-width="1.5"/>${T(298+j*40,y+35,v?'✓':'✗',`text-anchor="middle" font-size="13" font-weight="800" fill="${v?'#fff':r[4]}"`)}`).join('')}`}).join('')}</svg>`};
+
+FIG.sampling = () => {
+ const panel=(ox,title,sub,mode)=>{let s=`${T(ox+95,18,title,`text-anchor="middle" font-weight="800" font-size="14" fill="${C.navy}"`)}${T(ox+95,34,sub,`text-anchor="middle" font-size="11.5" fill="${C.mute}"`)}`;
+  const cols=[[C.sky,C.skyD],[C.mint,C.mintD],[C.yel,C.yelD],[C.pink,C.pinkD]];
+  [[0,0],[1,0],[0,1],[1,1]].forEach(([cx,cy],g)=>{const x=ox+6+cx*94,y=44+cy*78,on=mode==='c'?(g===1||g===2):true;
+   s+=`<rect x="${x}" y="${y}" width="86" height="70" rx="12" fill="${cols[g][0]}" stroke="${mode==='c'&&on?cols[g][1]:'none'}" stroke-width="3" ${mode==='c'&&!on?'opacity=".45"':''}/>${T(x+43,y+14,['Group A','Group B','Group C','Group D'][g],`text-anchor="middle" font-size="10.5" font-weight="800" fill="${cols[g][1]}"`)}`;
+   for(let k=0;k<6;k++){const dx=x+18+(k%3)*25,dy=y+32+Math.floor(k/3)*22,pick=mode==='s'?(k===1||k===5):on;
+    s+=`<circle cx="${dx}" cy="${dy}" r="7.5" fill="${pick?cols[g][1]:'#fff'}" stroke="${cols[g][1]}" stroke-width="1.6" ${mode==='c'&&!on?'opacity=".5"':''}/>`}});return s};
+ return `<svg viewBox="0 0 400 214" role="img" aria-label="Stratified sampling picks two people from every one of four groups. Cluster sampling picks two whole groups and includes everyone in them.">
+ ${panel(0,'Stratified','some from EVERY group','s')}${panel(200,'Cluster','ALL from SOME groups','c')}
+ ${T(200,210,'Filled dot = selected',`text-anchor="middle" font-size="11.5" fill="${C.mute}"`)}</svg>`};
+
+FIG.sdse = () => `<div class="sdse"><svg viewBox="0 0 400 150" role="img" aria-label="Standard deviation of individual scores stays at 12 while the standard error of the mean shrinks as sample size grows.">
+ ${T(10,22,'SD of individual marks',`font-weight="800" font-size="13" fill="${C.skyD}"`)}<rect x="10" y="30" width="380" height="26" rx="8" fill="${C.sky}"/><rect data-sdbar x="${200-120}" y="30" width="240" height="26" rx="8" fill="${C.skyM}"/>${T(200,48,'±1 SD = ±12 marks',`text-anchor="middle" font-weight="800" font-size="13" fill="${C.skyD}"`)}
+ ${T(10,86,'SE of the mean',`font-weight="800" font-size="13" fill="${C.yelD}"`)}<rect x="10" y="94" width="380" height="26" rx="8" fill="${C.yel}"/><rect data-sebar x="180" y="94" width="40" height="26" rx="8" fill="${C.yelM}"/><text data-setxt x="200" y="112" text-anchor="middle" font-weight="800" font-size="13" fill="${C.yelD}"></text>
+ <path d="M200 26v98" stroke="${C.navy}" stroke-dasharray="4 3"/>${T(200,142,'population mean',`text-anchor="middle" font-size="11" fill="${C.mute}"`)}</svg>
+ <label>Sample size n = <b data-nout>36</b><input type="range" min="4" max="144" step="1" value="36" data-nin aria-label="Sample size"></label><p class="dbout" data-sdout></p></div>`;
+
+FIG.skew = () => {
+ const W=120,H=70,pad=12;
+ const curve=(f,x0,x1,ox,flip)=>{let pts=[],m=0;for(let i=0;i<=60;i++){const x=x0+(x1-x0)*i/60;const y=f(x);pts.push([i/60,y]);m=Math.max(m,y)}
+  return pts.map(([u,y],i)=>`${i?'L':'M'}${(ox+(flip?1-u:u)*W).toFixed(1)} ${(20+H-(y/m)*H).toFixed(1)}`).join('')+`L${ox+(flip?0:W)} ${20+H}L${ox+(flip?W:0)} ${20+H}Z`};
+ const ln=x=>x<=0?0:Math.exp(-Math.pow(Math.log(x),2)/(2*.5625))/x, nm=x=>Math.exp(-x*x/2);
+ const px=(v,x0,x1,ox,flip)=>ox+(flip?1-(v-x0)/(x1-x0):(v-x0)/(x1-x0))*W;
+ const mk=(x,col,lab,anchor,dash)=>`<path d="M${x.toFixed(1)} 18v${H+4}" stroke="${col}" stroke-width="2" ${dash?'stroke-dasharray="4 3"':''}/>${T((x+(anchor==='end'?-3:anchor==='start'?3:0)).toFixed(1),13,lab,`text-anchor="${anchor}" font-size="10.5" font-weight="800" fill="${col}"`)}`;
+ const lm=Math.exp(.28125), panels=[
+  {ox:10,f:ln,x0:0,x1:4,flip:true,col:C.pink,d:C.pinkD,t:'Left (negative) skew',s:'mean < median',mean:lm,med:1},
+  {ox:140,f:nm,x0:-3,x1:3,flip:false,col:C.mint,d:C.mintD,t:'Symmetric (normal)',s:'mean = median',mean:0,med:0},
+  {ox:270,f:ln,x0:0,x1:4,flip:false,col:C.sky,d:C.skyD,t:'Right (positive) skew',s:'mean > median',mean:lm,med:1}];
+ return `<svg viewBox="0 0 400 140" role="img" aria-label="Three distributions. Left skew: mean below median. Symmetric: mean equals median. Right skew: long right tail, mean above median.">
+ ${panels.map(p=>`<path d="${curve(p.f,p.x0,p.x1,p.ox,p.flip)}" fill="${p.col}" stroke="${p.d}" stroke-width="1.5"/>${p.mean===p.med?mk(px(p.mean,p.x0,p.x1,p.ox,p.flip),C.navy,'mean = median','middle',false):mk(px(p.med,p.x0,p.x1,p.ox,p.flip),C.navy,'median',p.flip?'start':'end',false)+mk(px(p.mean,p.x0,p.x1,p.ox,p.flip),p.d,'mean',p.flip?'end':'start',true)}
+  ${T(p.ox+W/2,112,p.t,`text-anchor="middle" font-size="11.5" font-weight="800" fill="${p.d}"`)}${T(p.ox+W/2,128,p.s,`text-anchor="middle" font-size="11" fill="${C.mute}"`)}`).join('')}</svg>`};
+
+FIG.ttail = () => {
+ const df=9,lo=-6.2,hi=6.2,W=380,ox=10,base=120,H=92,tc=2.262,tv=-5.352;
+ const f=t=>Math.pow(1+t*t/df,-(df+1)/2), X=t=>ox+(t-lo)/(hi-lo)*W, Y=t=>base-f(t)*H;
+ const path=(a,b)=>{let s=`M${X(a).toFixed(1)} ${base}`;for(let i=0;i<=80;i++){const t=a+(b-a)*i/80;s+=`L${X(t).toFixed(1)} ${Y(t).toFixed(1)}`}return s+`L${X(b).toFixed(1)} ${base}Z`};
+ return `<svg viewBox="0 0 400 168" role="img" aria-label="t distribution with 9 degrees of freedom. The two rejection regions lie beyond minus and plus 2.262. The haemoglobin result, t equals minus 5.35, falls far inside the left rejection region.">
+ <path d="${path(lo,hi)}" fill="${C.lav}" stroke="${C.lavD}" stroke-width="1.5"/><path d="${path(lo,-tc)}" fill="${C.pinkM}"/><path d="${path(tc,hi)}" fill="${C.pinkM}"/>
+ <path d="M${ox} ${base}h${W}" stroke="${C.ink}"/>
+ ${[-tc,tc].map(t=>`<path d="M${X(t)} ${base}v6" stroke="${C.ink}"/>${T(X(t),base+19,(t<0?'−':'')+'2.262',`text-anchor="middle" font-size="12" font-weight="800" fill="${C.pinkD}"`)}`).join('')}${T(X(0),base+19,'0',`text-anchor="middle" font-size="12" fill="${C.ink}"`)}
+ <path d="M${X(tv)} 40v${base-40}" stroke="${C.navy}" stroke-width="2.5"/><circle cx="${X(tv)}" cy="${base}" r="5" fill="${C.navy}"/>${T(X(tv)+4,34,'t = −5.35',`font-size="12.5" font-weight="800" fill="${C.navy}"`)}
+ ${T(X(0),106,'fail to reject H₀',`text-anchor="middle" font-size="12" font-weight="800" fill="${C.lavD}"`)}
+ ${T(X(-4.4),base-14,'reject',`text-anchor="middle" font-size="11.5" font-weight="800" fill="${C.pinkD}"`)}${T(X(4.4),base-14,'reject',`text-anchor="middle" font-size="11.5" font-weight="800" fill="${C.pinkD}"`)}
+ ${T(200,160,'2.5% in each tail · df = 9 · α = .05 two-tailed',`text-anchor="middle" font-size="11.5" fill="${C.mute}"`)}</svg>`};
+
+FIG.paired = () => {
+ const T1=[6,5,6,7,8,5,4,3,6,9],R1=[8,6,6,5,9,6,5,3,5,8],y=v=>200-(v-2)*22,xa=110,xb=290,m={};
+ T1.forEach((t,i)=>{const k=t+'-'+R1[i];m[k]=(m[k]||0)+1});
+ const lines=Object.entries(m).map(([k,c])=>{const [a,b]=k.split('-').map(Number),col=b>a?C.mintD:b<a?C.pinkD:C.mute;return `<path d="M${xa} ${y(a)}L${xb} ${y(b)}" stroke="${col}" stroke-width="${1.6+c*1.6}" opacity=".85"/><circle cx="${xa}" cy="${y(a)}" r="4.5" fill="${col}"/><circle cx="${xb}" cy="${y(b)}" r="4.5" fill="${col}"/>${c>1?T((xa+xb)/2+6,(y(a)+y(b))/2-6,'×'+c,`font-size="11" font-weight="800" fill="${col}"`):''}`}).join('');
+ return `<svg viewBox="0 0 400 236" role="img" aria-label="Slope chart of test and retest scores for 10 students. Five improved, three dropped and two stayed the same. The mean rose only from 5.9 to 6.1.">
+ ${[2,3,4,5,6,7,8,9,10].map(v=>`<path d="M${xa-8} ${y(v)}H${xb+8}" stroke="#eef2f7"/>${T(xa-16,y(v)+4,v,`text-anchor="end" font-size="11" fill="${C.mute}"`)}`).join('')}
+ <path d="M${xa} 20V204M${xb} 20V204" stroke="${C.line}" stroke-width="2"/>${lines}
+ <path d="M${xa} ${y(5.9)}L${xb} ${y(6.1)}" stroke="${C.navy}" stroke-width="3" stroke-dasharray="7 4"/>${T(xb+12,y(6.1)+4,'mean 6.1',`font-size="11.5" font-weight="800" fill="${C.navy}"`)}${T(xa-30,y(5.9)-8,'',``)}
+ ${T(xa,224,'Test',`text-anchor="middle" font-weight="800" font-size="13" fill="${C.ink}"`)}${T(xb,224,'Retest',`text-anchor="middle" font-weight="800" font-size="13" fill="${C.ink}"`)}
+ ${T(200,14,'▲ up  ▼ down  — same',`text-anchor="middle" font-size="11.5" fill="${C.mute}"`)}</svg>`};
+
+FIG.anova = () => {
+ const G=[[2,4,3,4,2],[2,3,4,5,6],[3,3,3,5,7]],col=[[C.sky,C.skyD],[C.mint,C.mintD],[C.peach,C.peachD]],y=v=>196-(v-1)*26,gx=[90,210,330],gm=56/15;
+ let s='';G.forEach((g,i)=>{const mean=g.reduce((a,b)=>a+b)/g.length,seen={};
+  s+=`<rect x="${gx[i]-48}" y="22" width="96" height="182" rx="12" fill="${col[i][0]}" opacity=".6"/>`;
+  g.forEach(v=>{seen[v]=(seen[v]||0)+1;const k=seen[v]-1,cx=gx[i]-22+k*15;s+=`<circle cx="${cx}" cy="${y(v)}" r="6" fill="${col[i][1]}"/>`;
+   if(i===2&&v===7)s+=`<path d="M${cx+10} ${y(v)}V${y(mean)}" stroke="${col[i][1]}" stroke-width="2" stroke-dasharray="3 2"/>${T(cx+14,(y(v)+y(mean))/2+4,'within',`font-size="11" font-weight="800" fill="${col[i][1]}"`)}`});
+  s+=`<path d="M${gx[i]-40} ${y(mean)}H${gx[i]+40}" stroke="${col[i][1]}" stroke-width="3"/>${T(gx[i],218,'X'+(i+1)+': mean '+mean.toFixed(1),`text-anchor="middle" font-size="12" font-weight="800" fill="${col[i][1]}"`)}`;
+  if(i===0)s+=`<path d="M${gx[i]+30} ${y(mean)}V${y(gm)}" stroke="${C.navy}" stroke-width="2.5"/>${T(gx[i]-2,y(mean)+17,'← between',`font-size="11" font-weight="800" fill="${C.navy}"`)}`});
+ return `<svg viewBox="0 0 400 246" role="img" aria-label="Dot plot of the three groups from ANOVA exercise 3. Group means 3.0, 4.0 and 4.2 sit close to the grand mean 3.73, while the scores spread widely within each group, so F is small.">
+ ${[2,3,4,5,6,7].map(v=>T(24,y(v)+4,v,`text-anchor="end" font-size="11" fill="${C.mute}"`)).join('')}${s}
+ <path d="M30 ${y(gm)}H392" stroke="${C.navy}" stroke-width="1.8" stroke-dasharray="6 4"/>${T(200,240,'- - - dashed line = grand mean 3.73',`text-anchor="middle" font-size="11.5" font-weight="800" fill="${C.navy}"`)}</svg>`};
+
+FIG.oe = () => {
+ const O=[2,3,5,8,8,6,4,2,1,1],E=4,y=v=>170-v*17,bw=28,x=i=>34+i*36;
+ return `<svg viewBox="0 0 400 214" role="img" aria-label="Observed counts for ages 11 to 20: 2, 3, 5, 8, 8, 6, 4, 2, 1, 1, against an expected count of 4 for every age under a uniform distribution. Ages 14 and 15 contribute most to chi-square.">
+ ${[0,2,4,6,8].map(v=>`<path d="M28 ${y(v)}H392" stroke="#eef2f7"/>${T(22,y(v)+4,v,`text-anchor="end" font-size="11" fill="${C.mute}"`)}`).join('')}
+ ${O.map((o,i)=>{const c=(o-E)**2/E;return `<rect x="${x(i)}" y="${y(o)}" width="${bw}" height="${o*17}" rx="5" fill="${o>E?C.peachM:C.skyM}"/>${T(x(i)+bw/2,y(o)-5,c?c.toFixed(2).replace(/\.?0+$/,''):'0',`text-anchor="middle" font-size="10.5" font-weight="800" fill="${C.ink}"`)}${T(x(i)+bw/2,188,11+i,`text-anchor="middle" font-size="11.5" fill="${C.ink}"`)}`}).join('')}
+ <path d="M28 ${y(E)}H392" stroke="${C.navy}" stroke-width="2.5" stroke-dasharray="7 4"/>${T(392,y(E)-6,'E = 4',`text-anchor="end" font-size="12" font-weight="800" fill="${C.navy}"`)}
+ ${T(200,206,'Age · number above bar = (O − E)²/E · total χ² = 16.0',`text-anchor="middle" font-size="11.5" fill="${C.mute}"`)}</svg>`};
+
+/* Interactive contingency table (faculty × party, PDF 102). */
+const CHI={rows:['Education','Management','Science'],cols:['PDP','APC','Labour','APGA','AD'],O:[[6,3,7,2,0],[8,4,5,3,1],[4,3,2,1,1]]};
+CHI.RT=CHI.O.map(r=>r.reduce((a,b)=>a+b));CHI.CT=CHI.cols.map((_,j)=>CHI.O.reduce((a,r)=>a+r[j],0));CHI.N=CHI.RT.reduce((a,b)=>a+b);
+CHI.E=CHI.O.map((r,i)=>r.map((_,j)=>CHI.RT[i]*CHI.CT[j]/CHI.N));
+CHI.X=CHI.O.reduce((s,r,i)=>s+r.reduce((t,o,j)=>t+(o-CHI.E[i][j])**2/CHI.E[i][j],0),0);
+FIG.chi = () => `<div class="chi"><div class="dtw"><table class="dt ct"><caption>Observed counts · tap a cell</caption><thead><tr><th></th>${CHI.cols.map(c=>`<th>${c}</th>`).join('')}<th>Total</th></tr></thead><tbody>
+ ${CHI.rows.map((r,i)=>`<tr><th scope="row">${r}</th>${CHI.O[i].map((o,j)=>`<td><button class="cc ${CHI.E[i][j]<5?'lo':''}" data-act="chicell" data-i="${i}" data-j="${j}" aria-label="${r}, ${CHI.cols[j]}: observed ${o}">${o}</button></td>`).join('')}<td class="tot">${CHI.RT[i]}</td></tr>`).join('')}
+ <tr><th scope="row">Total</th>${CHI.CT.map(c=>`<td class="tot">${c}</td>`).join('')}<td class="tot">${CHI.N}</td></tr></tbody></table></div>
+ <div class="chiout" data-chiout aria-live="polite"><b>Tap any count</b> to see its expected count and its contribution to χ².</div>
+ <p class="legend"><span class="lodot"></span> dotted cell = expected count below 5 (11 of 15 cells) · χ² = ${CHI.X.toFixed(3)}, df = 8</p></div>`;
+function chiCell(i,j,root){const o=CHI.O[i][j],e=CHI.E[i][j],c=(o-e)**2/e,out=root.querySelector('[data-chiout]');
+ root.querySelectorAll('.cc').forEach(b=>b.classList.toggle('on',+b.dataset.i===i&&+b.dataset.j===j));
+ out.innerHTML=`<b>${CHI.rows[i]} × ${CHI.cols[j]}</b><div class="steps2"><span>Observed</span><span>O = ${o}</span><span>Expected</span><span>E = RT × CT / GT = ${CHI.RT[i]} × ${CHI.CT[j]} / ${CHI.N} = <b>${e.toFixed(2)}</b></span><span>Contribution</span><span>(O − E)²/E = (${o} − ${e.toFixed(2)})² / ${e.toFixed(2)} = <b>${c.toFixed(4)}</b></span></div>${e<5?`<p class="warnline">E is below 5${e<1?' (and below 1)':''}: this cell weakens the chi-square approximation.</p>`:''}`}
+
+function initSdse(root){const inp=root.querySelector('[data-nin]');if(!inp)return;const upd=()=>{const n=+inp.value,se=12/Math.sqrt(n),w=Math.max(6,se/12*240);
+ root.querySelector('[data-nout]').textContent=n;const b=root.querySelector('[data-sebar]');b.setAttribute('x',200-w/2);b.setAttribute('width',w);
+ root.querySelector('[data-setxt]').textContent='±'+se.toFixed(2);root.querySelector('[data-sdout]').textContent=`SE = 12 / √${n} = ${se.toFixed(2)} marks. Quadruple n and SE halves; the SD of the marks stays 12.`};inp.oninput=upd;upd()}
+
+const FIGCAP={workflow:'The data-analysis process (PDF 15–16).',scales:'What each measurement scale allows (PDF 32–34).',sampling:'Stratified vs cluster sampling: the classic exam trap (PDF 43–45).',sdse:'Drag the slider: the SD of individual marks stays 12, the SE of the mean shrinks with √n.',skew:'Skew moves the mean towards the long tail (PDF 56–57).',ttail:'Haemoglobin example: t = −5.35 lies far in the rejection region (PDF 74–76).',paired:'Test vs retest for each of the 10 students (Exercise II, PDF 85). Thicker lines = two students with the same scores.',anova:'Exercise 3 (PDF 96): between-group differences (means vs grand mean) are small compared with the spread within groups, so F = 0.93.',oe:'Ages exercise (PDF 107): observed counts vs the uniform expectation of 4.',chi:'Faculty × party (PDF 102–105). Expected counts follow E = row total × column total / 50.'};
+
+const MCQ_BANK = [{"id": "S01", "t": "c1", "ty": "Concept", "q": "Which task is descriptive?", "o": ["Estimate a district mean from sampled schools", "Summarize the observed class marks with a mean and histogram", "Test whether a district’s mean changed", "Construct a confidence interval for population mean"], "a": 1, "ex": "Descriptive statistics summarize the observed data.", "ref": "PDF 10–19"}, {"id": "S02", "t": "c1", "ty": "Scenario", "q": "A sample of 200 is surveyed to estimate the views of all 15,000 students. What is the population?", "o": ["Only the students who favour the change", "The 200 interviewed", "All 15,000 students", "All universities in the region"], "a": 2, "ex": "The population is the set the study is trying to describe.", "ref": "PDF 10–19"}, {"id": "S03", "t": "c1", "ty": "Concept", "q": "Which quantity is a statistic?", "o": ["The proportion in the observed sample who favour a new policy", "The true proportion among all eligible students", "The population standard deviation", "The mean of a full defined population"], "a": 0, "ex": "A statistic is calculated from a sample.", "ref": "PDF 10–19"}, {"id": "S04", "t": "c1", "ty": "Scenario", "q": "A teacher uses last term’s archived attendance records. How are these data classified for the new study?", "o": ["Primary data collected specifically for this study", "Experimental data", "Randomized data", "Secondary data"], "a": 3, "ex": "The records already existed before this study.", "ref": "PDF 10–19"}, {"id": "S05", "t": "c1", "ty": "Calculation", "q": "What is the median of 2, 3, 5, 6 and 99?", "o": ["6", "3", "23", "5"], "a": 3, "ex": "The third ordered observation is the median.", "ref": "PDF 10–19"}, {"id": "S06", "t": "c1", "ty": "Calculation", "q": "If 24 of 80 pupils passed, what is the relative frequency of passing?", "o": ["0.70", "0.24", "0.30", "3.33"], "a": 2, "ex": "Relative frequency = 24/80 = 0.30.", "ref": "PDF 10–19"}, {"id": "S07", "t": "c1", "ty": "Scenario", "q": "Which plot best shows the distribution of continuous completion times divided into intervals?", "o": ["Histogram", "Scatterplot of pupils versus school names", "Pie chart of student ID", "Bar chart of school type"], "a": 0, "ex": "A histogram displays frequencies across numeric intervals.", "ref": "PDF 10–19"}, {"id": "S08", "t": "c1", "ty": "Concept", "q": "What is the first step in a sound analysis workflow?", "o": ["Define the question and target population", "Draw a conclusion before checking data", "Delete unusual values", "Select the smallest observed p-value"], "a": 0, "ex": "A clear question identifies the relevant units, variables and design.", "ref": "PDF 10–19"}, {"id": "S09", "t": "c2", "ty": "Scenario", "q": "A researcher records classroom behaviour without changing lessons. Which inquiry method is used?", "o": ["Random assignment", "Experiment", "Introspection", "Observation"], "a": 3, "ex": "The researcher records behaviour without assigning conditions.", "ref": "PDF 20–35"}, {"id": "S10", "t": "c2", "ty": "Scenario", "q": "Every interviewee receives the same questions in the same order. What is this?", "o": ["Unstructured interview", "Participant observation", "An open-ended case study without a protocol", "Structured interview"], "a": 3, "ex": "A structured interview uses a standardized script.", "ref": "PDF 20–35"}, {"id": "S11", "t": "c2", "ty": "Scenario", "q": "A researcher follows one school in depth using interviews and records. What method best fits?", "o": ["Cluster sampling by itself", "Randomized experiment", "Case study", "One-sample t test"], "a": 2, "ex": "A case study explores one bounded setting using detailed evidence.", "ref": "PDF 20–35"}, {"id": "S12", "t": "c2", "ty": "Scenario", "q": "What turns a comparison of existing teaching groups into an experiment?", "o": ["The researcher assigns teaching conditions", "The final score is numerical", "The sample contains more than 30 learners", "The researcher uses a bar chart"], "a": 0, "ex": "An experiment involves deliberate manipulation or assignment.", "ref": "PDF 20–35"}, {"id": "S13", "t": "c2", "ty": "Scenario", "q": "A telephone area code is recorded as three digits. What is its scale?", "o": ["Nominal", "Interval", "Ordinal", "Ratio"], "a": 0, "ex": "The digits are labels and arithmetic on them has no measurement meaning.", "ref": "PDF 20–35"}, {"id": "S14", "t": "c2", "ty": "Scenario", "q": "A student rates service as poor, fair, good or excellent. What is the measurement scale?", "o": ["Interval", "Nominal", "Ratio", "Ordinal"], "a": 3, "ex": "The categories are ordered with no demonstrated equal gaps.", "ref": "PDF 20–35"}, {"id": "S15", "t": "c2", "ty": "Scenario", "q": "Which variable has a meaningful zero and meaningful ratios?", "o": ["Student ID", "Minutes of study", "Celsius temperature", "Class rank"], "a": 1, "ex": "Zero minutes means no recorded study duration.", "ref": "PDF 20–35"}, {"id": "S16", "t": "c2", "ty": "Scenario", "q": "A study measures past TV viewing and current reading scores. What can a simple observational comparison support?", "o": ["A conclusion that children were randomly assigned", "A causal estimate automatically", "An association which could reflect confounding", "A proof that TV has no effect"], "a": 2, "ex": "Observational comparisons can have confounding and cannot establish causation on their own.", "ref": "PDF 20–35"}, {"id": "S17", "t": "c3", "ty": "Scenario", "q": "Four seminar sections are chosen randomly and everyone in those sections is surveyed. Which design is this?", "o": ["Systematic", "Simple random sampling of individuals", "Stratified random", "One-stage cluster"], "a": 3, "ex": "Intact groups are selected and all units in them are included.", "ref": "PDF 36–54"}, {"id": "S18", "t": "c3", "ty": "Scenario", "q": "The researcher randomly samples separately from faculty, staff and students. Which design is this?", "o": ["Snowball", "Cluster", "Stratified random", "Convenience"], "a": 2, "ex": "Each group is a stratum and contributes its own random selection.", "ref": "PDF 36–54"}, {"id": "S19", "t": "c3", "ty": "Scenario", "q": "A researcher recruits only students in their own class. Which sampling method is used?", "o": ["Convenience", "Simple random sampling from the university", "Stratified", "Systematic random"], "a": 0, "ex": "Access determines selection.", "ref": "PDF 36–54"}, {"id": "S20", "t": "c3", "ty": "Scenario", "q": "After a random start, every 50th person entering a venue is sampled. Which design is used?", "o": ["Cluster", "Systematic", "Stratified random", "Purposive"], "a": 1, "ex": "A fixed interval after a random start defines systematic selection.", "ref": "PDF 36–54"}, {"id": "S21", "t": "c3", "ty": "Calculation", "q": "For a proportional stratified sample of 100, a stratum contains 30% of the population. How many should be drawn from it?", "o": ["70", "30", "100", "3"], "a": 1, "ex": "The stratum allocation is 0.30 × 100.", "ref": "PDF 36–54"}, {"id": "S22", "t": "c3", "ty": "Calculation", "q": "If σ = 12 and n = 36 for independent observations, what is the standard error of the mean?", "o": ["2", "0.333", "12", "6"], "a": 0, "ex": "SE = 12/√36 = 2.", "ref": "PDF 36–54"}, {"id": "S23", "t": "c3", "ty": "Calculation", "q": "With p̂ = .60 and n = 100, what is the estimated SE of the proportion?", "o": [".0049", ".2400", ".0240", ".0490"], "a": 3, "ex": "Take the square root of .60×.40/100.", "ref": "PDF 36–54"}, {"id": "S24", "t": "c3", "ty": "Concept", "q": "What becomes approximately normal as sample size grows under the usual CLT conditions?", "o": ["Every individual observation", "The population automatically", "Every sample’s raw-data histogram", "The standardized sample mean across repeated samples"], "a": 3, "ex": "The CLT concerns the sampling distribution of a statistic.", "ref": "PDF 36–54"}, {"id": "S25", "t": "c3", "ty": "Calculation", "q": "If sample size grows from 25 to 100 and population SD stays fixed, what happens to SE of the mean?", "o": ["It doubles", "It quarters", "It stays fixed", "It halves"], "a": 3, "ex": "SE is inversely proportional to √n.", "ref": "PDF 36–54"}, {"id": "S26", "t": "c3", "ty": "Scenario", "q": "Which issue remains even when a very large convenience sample is collected?", "o": ["The number of variables becomes zero", "Selection bias", "The target group becomes identical to the sample by definition", "Standard error must grow"], "a": 1, "ex": "Large samples can preserve systematic undercoverage or self-selection.", "ref": "PDF 36–54"}, {"id": "S27", "t": "c4", "ty": "Scenario", "q": "For a paired t-test with a small sample, which distribution matters most for normality checking?", "o": ["The sample sizes", "Within-pair differences", "The student ID codes", "The combined raw values ignoring pairs"], "a": 1, "ex": "The paired test applies a one-sample t procedure to the differences.", "ref": "PDF 55–60"}, {"id": "S28", "t": "c4", "ty": "Scenario", "q": "Which t-test compares independent means without assuming equal population variances?", "o": ["Paired t test", "Welch t test", "One-sample t test", "Pooled t test"], "a": 1, "ex": "Welch estimates the groups’ variance contributions separately.", "ref": "PDF 55–60"}, {"id": "S29", "t": "c4", "ty": "Scenario", "q": "Which rank-based method is a typical option for ordinal outcomes from two independent groups?", "o": ["Friedman", "Mann–Whitney U", "One-sample t", "Paired t"], "a": 1, "ex": "Mann–Whitney compares ranks across two independent samples.", "ref": "PDF 55–60"}, {"id": "S30", "t": "c4", "ty": "Scenario", "q": "Which test can compare rank outcomes across three independent groups?", "o": ["Paired t", "Wilcoxon signed-rank", "Kruskal–Wallis", "Pearson goodness of fit for a single count distribution"], "a": 2, "ex": "Kruskal–Wallis generalizes an independent-samples rank comparison.", "ref": "PDF 55–60"}, {"id": "S31", "t": "c4", "ty": "Concept", "q": "What is true about nonparametric tests?", "o": ["They are used only for population means", "They make every biased sample representative", "They have assumptions that depend on the procedure", "They always require normally distributed observations"], "a": 2, "ex": "Rank and count tests still require appropriate data and design.", "ref": "PDF 55–60"}, {"id": "S32", "t": "c4", "ty": "Concept", "q": "How is independence established?", "o": ["By converting raw scores to percentages", "By obtaining p > .05 from Levene’s test", "By examining sampling, assignment and the structure of observations", "By deleting a group with low variance"], "a": 2, "ex": "Independence is principally a design condition.", "ref": "PDF 55–60"}, {"id": "S33", "t": "c5", "ty": "Scenario", "q": "A two-sided test gives p = .03 at α = .05. What is the decision?", "o": ["Prove H₁ true with 97% probability", "Conclude the effect is educationally large", "Reject H₀", "Fail to reject H₀"], "a": 2, "ex": "The p-value is below α, which supports rejecting H₀ under the model.", "ref": "PDF 61–85"}, {"id": "S34", "t": "c5", "ty": "Scenario", "q": "An observed p-value is .41 at α = .05. Which conclusion is valid?", "o": ["H₀ is proven true", "There is insufficient evidence to reject H₀", "The groups are equivalent by definition", "There is a large significant difference"], "a": 1, "ex": "Failing to reject reflects insufficient evidence against H₀.", "ref": "PDF 61–85"}, {"id": "S35", "t": "c5", "ty": "Concept", "q": "What does a p-value quantify?", "o": ["Probability of Type II error", "Probability H₀ is true", "Size of the effect", "Tail probability for a statistic at least as extreme under H₀ and the model"], "a": 3, "ex": "The probability is conditional on the null model and uses the relevant tail or tails.", "ref": "PDF 61–85"}, {"id": "S36", "t": "c5", "ty": "Concept", "q": "What is a Type I error?", "o": ["Correctly rejecting a false H₀", "Failing to reject a true H₀", "Failing to reject a false H₀", "Rejecting a true H₀"], "a": 3, "ex": "Type I error is a false positive.", "ref": "PDF 61–85"}, {"id": "S37", "t": "c5", "ty": "Concept", "q": "If β = .20 for a stated alternative, what is power?", "o": [".40", ".80", ".20", ".05"], "a": 1, "ex": "Power equals 1 − β.", "ref": "PDF 61–85"}, {"id": "S38", "t": "c5", "ty": "Scenario", "q": "Which test compares a class sample mean with a benchmark of 60?", "o": ["Chi-square independence", "One-sample t", "Paired t", "One-way ANOVA of three groups"], "a": 1, "ex": "The problem has one quantitative sample and a fixed reference value.", "ref": "PDF 61–85"}, {"id": "S39", "t": "c5", "ty": "Calculation", "q": "For x̄ = 8.95, μ₀ = 12, s = 1.802 and n = 10, what is the one-sample t statistic?", "o": ["+5.35", "−3.05", "−5.35", "−1.69"], "a": 2, "ex": "Divide the difference −3.05 by 1.802/√10.", "ref": "PDF 74–76"}, {"id": "S40", "t": "c5", "ty": "Calculation", "q": "For independent samples of 12 each, what are the pooled t degrees of freedom?", "o": ["11", "24", "22", "23"], "a": 2, "ex": "Pooled t has df = n₁+n₂−2.", "ref": "PDF 85"}, {"id": "S41", "t": "c5", "ty": "Calculation", "q": "In the book's two independent samples, the mean difference is 2.83 and pooled SE is 1.0452. What is t?", "o": ["1.05", "3.88", "0.37", "2.71"], "a": 3, "ex": "Divide group mean difference by the standard error of the difference.", "ref": "PDF 85"}, {"id": "S42", "t": "c5", "ty": "Scenario", "q": "The same 10 students take a test twice. Which test addresses a mean change?", "o": ["One-way ANOVA for independent groups", "Independent t", "Paired t", "Chi-square goodness of fit"], "a": 2, "ex": "Each student contributes one paired difference.", "ref": "PDF 85"}, {"id": "S43", "t": "c5", "ty": "Calculation", "q": "A paired exercise has 10 pairs, d̄ = .20, and s_d = 1.2293. What is t?", "o": ["0.1627", "1.9436", "0.5145", "2.0000"], "a": 2, "ex": "t = .20/(1.2293/√10).", "ref": "PDF 85"}, {"id": "S44", "t": "c5", "ty": "Concept", "q": "What does Cronbach’s alpha primarily assess?", "o": ["Internal consistency of a multi-item scale", "Probability of the null hypothesis", "The significance cutoff for a t test", "Whether findings are causal"], "a": 0, "ex": "It describes how items relate in a composite score.", "ref": "PDF 71–72"}, {"id": "S45", "t": "c6", "ty": "Scenario", "q": "Three independent teaching groups are compared on mean test score. Which test is designed for this setting?", "o": ["Paired t", "One-way ANOVA", "One-sample t", "Chi-square goodness of fit"], "a": 1, "ex": "There is one factor with three independent levels and a quantitative response.", "ref": "PDF 86–96"}, {"id": "S46", "t": "c6", "ty": "Concept", "q": "What is the alternative hypothesis in one-way ANOVA?", "o": ["Every pair of means differs", "All variances differ", "All population means equal zero", "At least one population mean differs"], "a": 3, "ex": "The omnibus null says all population means are equal.", "ref": "PDF 86–96"}, {"id": "S47", "t": "c6", "ty": "Calculation", "q": "If a one-way ANOVA has k = 3 groups and N = 15 observations, what are the between and within df?", "o": ["2 and 12", "12 and 2", "2 and 14", "3 and 15"], "a": 0, "ex": "Use k−1 and N−k.", "ref": "PDF 86–96"}, {"id": "S48", "t": "c6", "ty": "Calculation", "q": "For MS between = 2.0667 and MS within = 2.2333, calculate F.", "o": ["4.300", "0.925", "1.081", "0.167"], "a": 1, "ex": "F = MS between divided by MS within.", "ref": "PDF 95–96"}, {"id": "S49", "t": "c6", "ty": "Calculation", "q": "If SS total = 70 and SS between = 28, what is SS within?", "o": ["28", "98", "2.5", "42"], "a": 3, "ex": "Total variation is the sum of between and within sums of squares.", "ref": "PDF 86–96"}, {"id": "S50", "t": "c6", "ty": "Scenario", "q": "An omnibus result is significant and you want to compare every pair under classical assumptions. Which follow-up fits?", "o": ["A one-sample t test against zero", "Repeat the omnibus test for the full data only", "Multiple unadjusted t tests at .05", "Tukey’s HSD"], "a": 3, "ex": "Tukey’s method addresses the family of pairwise comparisons.", "ref": "PDF 86–96"}, {"id": "S51", "t": "c6", "ty": "Calculation", "q": "If SS between = 20 and SS total = 100, what is η²?", "o": ["5.0", ".25", ".80", ".20"], "a": 3, "ex": "Divide explained between-group variation by total variation.", "ref": "PDF 86–96"}, {"id": "S52", "t": "c6", "ty": "Scenario", "q": "The ANOVA exercise yields p = .423 at α = .05. What should you report?", "o": ["All three groups differ", "Proof that all group means are exactly equal", "At least two means differ significantly", "Insufficient evidence of a difference among the population means"], "a": 3, "ex": "A p-value above α gives insufficient evidence against equal population means.", "ref": "PDF 86–96"}, {"id": "S53", "t": "c7", "ty": "Scenario", "q": "A researcher compares counts in five response categories with five prespecified probabilities. Which test applies?", "o": ["Chi-square independence", "Paired t", "One-way ANOVA", "Chi-square goodness of fit"], "a": 3, "ex": "One categorical variable is compared with a proposed distribution.", "ref": "PDF 97–107"}, {"id": "S54", "t": "c7", "ty": "Scenario", "q": "A researcher asks whether school type is associated with pass/fail. Which test fits a sufficiently populated table?", "o": ["Paired t", "One-way ANOVA", "Chi-square independence", "One-sample t"], "a": 2, "ex": "Both variables are categorical.", "ref": "PDF 97–107"}, {"id": "S55", "t": "c7", "ty": "Calculation", "q": "A table cell has row total 18, column total 14, and grand total 50. What is its expected count under independence?", "o": ["3.96", "5.04", "9.00", "7.00"], "a": 1, "ex": "E = 18×14/50.", "ref": "PDF 97–107"}, {"id": "S56", "t": "c7", "ty": "Calculation", "q": "What are the degrees of freedom for a 3×5 contingency table?", "o": ["15", "14", "8", "4"], "a": 2, "ex": "df = (3−1)(5−1) = 8.", "ref": "PDF 97–107"}, {"id": "S57", "t": "c7", "ty": "Calculation", "q": "Under a uniform null for 40 students and ten age categories, what is the expected count per category?", "o": ["40", ".25", "4", "10"], "a": 2, "ex": "Every category has probability .10, so E = 40 × .10.", "ref": "PDF 107"}, {"id": "S58", "t": "c7", "ty": "Calculation", "q": "A cell has O = 8 and E = 4. What is its Pearson chi-square contribution?", "o": ["2", "4", "16", "1"], "a": 1, "ex": "Compute (8−4)²/4.", "ref": "PDF 97–107"}, {"id": "S59", "t": "c7", "ty": "Scenario", "q": "Why should caution accompany the asymptotic p-value if all ten expected counts equal 4?", "o": ["Observed counts must all be exactly 4", "Pearson’s statistic cannot be computed", "There are no degrees of freedom", "Expected counts are below a common approximation guideline"], "a": 3, "ex": "Small expected counts can reduce the accuracy of the chi-square approximation.", "ref": "PDF 107"}, {"id": "S60", "t": "c7", "ty": "Scenario", "q": "Which method can test association in a sparse 2×2 table under appropriate assumptions?", "o": ["One-way ANOVA", "Fisher’s exact test", "A z test for a single population mean", "Paired t-test"], "a": 1, "ex": "An exact conditional test can be appropriate when expected counts are small.", "ref": "PDF 97–107"}];
+
+/* Merge: add working + refined refs to the pack questions; extras store the right answer first, so place it
+   deterministically (stable IDs keep grading correct whether or not options are shuffled on screen). */
+const MCQ = [...MCQ_BANK.map(q=>Object.assign(q,BANK_W[q.id]?{w:BANK_W[q.id]}:{},BANK_REF[q.id]?{ref:BANK_REF[q.id]}:{})),
+ ...MCQ_EXTRA.map((q,i)=>{const pos=(i*7+3)%4,o=q.o.slice(1);o.splice(pos,0,q.o[0]);return Object.assign({},q,{o,a:pos})})];
+MCQ.sort((x,y)=>x.t.localeCompare(y.t));
+
+
+const TN=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+const TYPES=['Concept','Scenario','Calculation','SPSS output'];
+const MOCKN={c1:3,c2:3,c3:4,c4:2,c5:6,c6:3,c7:3}, MOCK_N=24, MOCK_MIN=35, KEY='edstats-revision-v1', ABCD=['A','B','C','D'];
+const view=document.getElementById('view'), modal=document.getElementById('modal');
+const def=()=>({stats:{},bm:[],plan:{},tut:{},prac:null,mock:null,hist:[],rt:'c1',tutF:'all',last:null,sel:{o:'quant',g:'two',d:'ind'},selq:''});
+let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=def()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(MCQ.map(q=>[q.id,q]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const missed=()=>MCQ.filter(q=>S.stats[q.id]&&S.stats[q.id].last===false).map(q=>q.id);
+const fig=(k,cap)=>{if(!k||!FIG[k])return '';return `<figure class="fig" data-fig="${k}">${FIG[k]()}${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`};
+const PLAN=[['Session 1 · Foundations',[['p1a','Review Chapters 1–3 and the key contrasts','review','c1'],['p1b','Try the test selector with your own examples','review','sel'],['p1c','Solve exercises 1.1–3.7 on paper, then check','solutions'],['p1d','Practise Chapters 1–3 MCQs','practice']]],
+ ['Session 2 · Testing means',[['p2a','Review Chapters 4–5 (formula panel + SPSS reading)','review','c5'],['p2b','Solve 5.I, 5.II and the three book examples by hand','solutions'],['p2c','Practise the Calculation and SPSS output questions','practice']]],
+ ['Session 3 · ANOVA, chi-square, mock',[['p3a','Review Chapters 6–7 and tap the chi-square cells','review','c7'],['p3b','Solve 6.3 and 7.2, including the small-count check','solutions'],['p3c','Take the 24-question mock test','mock'],['p3d','Retry every missed question','practice']]]];
+
+/* ---------- test selector & contrasts ---------- */
+const TESTS=[
+ {n:'One-sample t',use:'One group’s mean vs a fixed value',ex:'Is the class mean different from the pass mark of 50?',df:'n − 1',spss:'Analyze → Compare Means → One-Sample T Test',alt:'Wilcoxon signed-rank (one sample)',ref:'PDF 74–77',t:'c5',k:'quant one mean benchmark'},
+ {n:'Independent-samples t',use:'Means of two unrelated groups',ex:'Boys vs girls on a maths test; experimental vs control',df:'n₁ + n₂ − 2 (Welch: adjusted)',spss:'Analyze → Compare Means → Independent-Samples T Test',alt:'Mann–Whitney U',ref:'PDF 77–81',t:'c5',k:'quant two independent mean welch levene'},
+ {n:'Paired-samples t',use:'Same people measured twice, or matched pairs',ex:'Pre-test vs post-test for one class',df:'pairs − 1',spss:'Analyze → Compare Means → Paired-Samples T Test',alt:'Wilcoxon signed-rank',ref:'PDF 82–85',t:'c5',k:'quant two paired before after repeated related mean'},
+ {n:'One-way ANOVA',use:'Means of three or more independent groups',ex:'Scores under three teaching methods',df:'k − 1 and N − k',spss:'Analyze → Compare Means → One-Way ANOVA (Post Hoc: Tukey)',alt:'Kruskal–Wallis H; Welch ANOVA if variances differ',ref:'PDF 86–96',t:'c6',k:'quant three more groups independent mean F tukey'},
+ {n:'Chi-square goodness of fit',use:'Counts of one categorical variable vs stated proportions',ex:'Are the five parties equally preferred?',df:'k − 1',spss:'Analyze → Nonparametric Tests → Legacy Dialogs → Chi-square',alt:'Exact multinomial test when expected counts are small',ref:'PDF 99–101',t:'c7',k:'cat one categorical counts frequency uniform proportions'},
+ {n:'Chi-square test of independence',use:'Association between two categorical variables (or homogeneity across groups)',ex:'Faculty × party; school type × pass/fail',df:'(r − 1)(c − 1)',spss:'Analyze → Descriptive Statistics → Crosstabs → Statistics: Chi-square',alt:'Fisher’s exact test for sparse tables',ref:'PDF 101–107',t:'c7',k:'cat two three categorical association contingency crosstab counts'},
+ {n:'Mann–Whitney U',use:'Ordinal or skewed scores, two independent groups',ex:'Lesson ratings (poor…excellent) under two teachers',df:'—',spss:'Analyze → Nonparametric Tests → Legacy Dialogs → 2 Independent Samples',alt:'Non-parametric partner of the independent t',ref:'PDF 58–60',t:'c4',k:'ord two independent rank ordinal'},
+ {n:'Wilcoxon signed-rank',use:'Ordinal or skewed differences, paired data',ex:'Confidence ratings before and after a workshop',df:'—',spss:'Analyze → Nonparametric Tests → Legacy Dialogs → 2 Related Samples',alt:'Non-parametric partner of the paired t',ref:'PDF 58–60',t:'c4',k:'ord two paired rank ordinal before after'},
+ {n:'Kruskal–Wallis H',use:'Ordinal or skewed scores, three or more independent groups',ex:'Ratings across three schools',df:'k − 1',spss:'Analyze → Nonparametric Tests → Legacy Dialogs → K Independent Samples',alt:'Non-parametric partner of one-way ANOVA',ref:'PDF 58–60',t:'c4',k:'ord three independent rank ordinal'},
+ {n:'Friedman test',use:'Ordinal scores, three or more related conditions',ex:'The same pupils rate three lessons',df:'k − 1',spss:'Analyze → Nonparametric Tests → Legacy Dialogs → K Related Samples',alt:'Rank version of repeated-measures ANOVA',ref:'PDF 60',t:'c4',k:'ord three paired related repeated rank'},
+ {n:'Cronbach’s alpha',use:'Internal consistency of a multi-item scale (not a test of difference)',ex:'Reliability of an 8-item motivation questionnaire',df:'—',spss:'Analyze → Scale → Reliability Analysis (model: Alpha)',alt:'KR-20 for right/wrong items',ref:'PDF 71–72',t:'c5',k:'reliability scale items likert internal consistency questionnaire'}];
+function pickTest(o,g,d){const P=(n,why,note='')=>({n,why,note});
+ if(o==='quant'){if(g==='one')return P('One-sample t','One quantitative sample compared with a fixed benchmark (μ₀). df = n − 1.','Check approximate normality and outliers for small samples.');
+  if(g==='two')return d==='pair'?P('Paired-samples t','The same pupils (or matched pairs) give two scores; analyse the differences. df = number of pairs − 1.','Non-parametric option: Wilcoxon signed-rank.'):P('Independent-samples t','Two unrelated groups, quantitative outcome. Pooled df = n₁ + n₂ − 2.','Check Levene: if variances differ, read the Welch (“not assumed”) row. Non-parametric option: Mann–Whitney U.');
+  return d==='pair'?P('Repeated-measures ANOVA','Three or more scores from the same people. This is beyond the book’s chapters.','The rank-based option in the book is the Friedman test.'):P('One-way ANOVA','Three or more independent groups, one quantitative outcome. F with k − 1 and N − k df.','If Levene p < .05 use Welch ANOVA; after a significant F, use Tukey. Non-parametric option: Kruskal–Wallis H.')}
+ if(o==='ord'){if(g==='one')return P('Wilcoxon signed-rank (one sample) or sign test','Ordinal scores compared with a fixed median. Mentioned for completeness; not worked in the book.');
+  if(g==='two')return d==='pair'?P('Wilcoxon signed-rank','Paired ordinal data: ranks the within-person differences.'):P('Mann–Whitney U','Two independent groups with ordinal or skewed scores: compares ranks.');
+  return d==='pair'?P('Friedman test','Three or more related conditions with ordinal data.'):P('Kruskal–Wallis H','Three or more independent groups with ordinal or skewed scores.')}
+ if(g==='one')return P('Chi-square goodness of fit','One categorical variable; counts compared with stated proportions. E = N × p, df = k − 1.','Check that expected counts are adequate (most E ≥ 5, none < 1).');
+ return d==='pair'?P('McNemar test','Paired categorical data (e.g. pass/fail before and after). Not in the book.'):P('Chi-square test of independence / homogeneity','Two categorical variables in a contingency table. E = RT × CT / GT, df = (r − 1)(c − 1).','With many small expected counts (sparse 2×2), use Fisher’s exact test.')}
+function selList(q){q=(q||'').trim().toLowerCase();const L=TESTS.filter(x=>!q||[x.n,x.use,x.ex,x.spss,x.alt,x.k].join(' ').toLowerCase().includes(q));
+ return L.length?L.map(x=>`<div class="tl" data-t="${x.t}"><div class="tlh"><b>${x.n}</b><span class="ref">${x.ref}</span></div><p>${x.use}. <i>e.g. ${x.ex}</i></p><p class="src">df: ${x.df} · SPSS: ${x.spss} · Alternative: ${x.alt}</p></div>`).join(''):`<p class="empty">No test matches “${esc(q)}”. Try words like paired, ranks, counts or three groups.</p>`}
+function selectorHtml(){const s=S.sel,r=pickTest(s.o,s.g,s.d),ch=(k,v,l)=>`<button class="chip" data-act="sel" data-k="${k}" data-v="${v}" aria-pressed="${s[k]===v}" ${k==='d'&&s.g==='one'?'disabled':''}>${l}</button>`;
+ return `<section class="card tint thead" data-t="c5"><h2>Which test should I use?</h2><p>Answer three questions. Works for any scenario in the exam.</p></section>
+ <section class="card"><div class="lbl">1. What is the outcome?</div><div class="chips wrap" role="group" aria-label="Outcome type">${ch('o','quant','Scores / means')}${ch('o','ord','Ranks / ordinal ratings')}${ch('o','cat','Counts in categories')}</div>
+ <div class="lbl">2. How many groups?</div><div class="chips wrap" role="group" aria-label="Number of groups">${ch('g','one',s.o==='cat'?'One variable vs stated %':'One group vs a fixed value')}${ch('g','two','Two')}${ch('g','three','Three or more')}</div>
+ <div class="lbl">3. Same people or different people?</div><div class="chips wrap" role="group" aria-label="Design">${ch('d','ind','Independent groups')}${ch('d','pair','Paired / same people')}</div>
+ <div class="pick" role="status"><span>Use</span><b>${r.n}</b><p>${r.why}</p>${r.note?`<p class="src">${r.note}</p>`:''}</div></section>
+ <section class="card"><h2>Search all tests</h2><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" data-selq placeholder="e.g. before and after, ranks, crosstabs" value="${esc(S.selq)}" aria-label="Search tests"></label><div data-sellist>${selList(S.selq)}</div></section>`}
+function contrastHtml(){return `<section class="card tint thead" data-t="c3"><h2>Three contrasts examiners love</h2><p>Learn the one-line answer for each.</p></section>
+ <section class="card"><h2>Sample statistic vs population parameter</h2><div class="dtw"><table class="dt"><thead><tr><th></th><th>Parameter (population)</th><th>Statistic (sample)</th></tr></thead><tbody><tr><td>Mean</td><td>μ</td><td>x̄</td></tr><tr><td>Standard deviation</td><td>σ</td><td>s</td></tr><tr><td>Proportion</td><td>p</td><td>p̂</td></tr><tr><td>Known?</td><td>Usually unknown, fixed</td><td>Computed; varies from sample to sample</td></tr></tbody></table></div>
+ <p class="exl"><b>Exam line:</b> a statistic is computed from the sample and is used to estimate the corresponding population parameter; the difference is sampling error (PDF 18–19).</p></section>
+ <section class="card"><h2>Standard deviation vs standard error</h2>${fig('sdse',FIGCAP.sdse)}<p class="exl"><b>Exam line:</b> SD describes how much <b>individual scores</b> vary; SE describes how much a <b>statistic</b> (e.g. x̄) would vary across repeated samples. SE = SD/√n, so it shrinks as n grows while SD does not (PDF 49–51).</p></section>
+ <section class="card"><h2>Statistical significance vs practical importance</h2><div class="dtw"><table class="dt"><thead><tr><th>Study</th><th>Mean gain</th><th>n</th><th>p</th><th>Verdict</th></tr></thead><tbody><tr><td>Reading app</td><td>0.3 marks /100</td><td>20,000</td><td>&lt; .001</td><td>Significant, trivial</td></tr><tr><td>Tutoring pilot</td><td>8 marks /100</td><td>12</td><td>.09</td><td>Not significant, but promising</td></tr></tbody></table></div>
+ <p class="exl"><b>Exam line:</b> p tells you whether a difference is larger than chance would easily produce; it does not tell you whether the difference is big enough to matter. Report the effect size (mean difference, η²) and a confidence interval as well (PDF 68–69). These two studies are made-up illustrations.</p></section>`}
+
+/* ---------- helpers ---------- */
+function ask(title,msg,okLabel,cb,cancel='Cancel'){modal.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">${title}</h2><p>${msg}</p><div class="row"><button id="mNo">${cancel}</button><button class="pri" id="mOk">${okLabel}</button></div></div>`;modal.hidden=false;const ok=document.getElementById('mOk');ok.focus();ok.onclick=()=>{closeModal();cb()};document.getElementById('mNo').onclick=closeModal}
+function closeModal(){modal.hidden=true;modal.innerHTML=''}
+function toast(t){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function startPrac(o){const sh=S.prac?S.prac.shuffle:true;const ids=o.ids||MCQ.filter(q=>(!o.topic||o.topic==='all'||q.t===o.topic)&&(!o.type||o.type==='all'||q.ty===o.type)).map(q=>q.id);
+ S.prac={topic:o.topic||'all',type:o.type||'all',label:o.label||'',set:ids,idx:0,pick:{},done:{},ord:{},shuffle:sh};save()}
+function ord(p,id){if(p.ord[id])return p.ord[id];if(!p.shuffle)return [0,1,2,3];p.ord[id]=shuf([0,1,2,3]);save();return p.ord[id]}
+function record(id,ok){const st=S.stats[id]||{n:0,c:0};st.n++;if(ok)st.c++;st.last=ok;S.stats[id]=st}
+function opts(q,order,pick,reveal,act){return `<div class="opts" role="radiogroup" aria-label="Answer choices">${order.map((k,i)=>{let c='opt',st='';if(pick===k)c+=' sel';if(reveal){if(k===q.a){c+=' right';st=`<span class="st">✓ ${pick===k?'Your answer: correct':'Correct answer'}</span>`}else if(pick===k){c+=' wrong';st='<span class="st">✗ Your answer</span>'}}
+ return `<button class="${c}" role="radio" aria-checked="${pick===k}" data-act="${act}" data-k="${k}" ${reveal?'disabled':''}><span class="L">${ABCD[i]}</span><span class="tx">${esc(q.o[k])}${st}</span></button>`}).join('')}</div>`}
+function explain(q){return `<p>${esc(q.ex)}</p>${q.w?`<div class="work">${steps([['Formula',esc(q.w[0])],['Substitute',esc(q.w[1])],['Result',esc(q.w[2])]])}</div>`:''}<p class="src">Source: ${esc(q.ref)}</p>`}
+function qhead(q,extra=''){return `<div class="tags"><span class="tag" data-t="${q.t}">${esc(TN[q.t].short)}</span><span class="tag">${q.ty}</span>${extra}</div>`}
+function planHtml(){return PLAN.map(([d,items])=>`<h3>${d}</h3>${items.map(([k,t,r,tp])=>`<label class="${S.plan[k]?'dn':''}"><input type="checkbox" data-plan="${k}" ${S.plan[k]?'checked':''}><span>${esc(t)}</span><a href="#${r}" ${tp?`data-act="gotopic" data-v="${tp}"`:''}>Go</a></label>`).join('')}`).join('')}
+const rtName=t=>t==='sel'?'Test selector':t==='key'?'Key contrasts':TN[t]?TN[t].short:'';
+function lastLabel(){const l=S.last;if(!l)return ['review','Start with Chapter 1 review'];
+ if(l==='review')return ['review','Review · '+rtName(S.rt)];if(l==='practice'&&S.prac)return ['practice',`Practice · question ${Math.min(S.prac.idx+1,S.prac.set.length)} of ${S.prac.set.length}`];
+ if(l==='solutions')return ['solutions','Worked solutions'];if(l==='mock'&&S.mock&&!S.mock.done)return ['mock','Mock test in progress'];return [l,'Pick up where you left off']}
+
+/* ---------- views ---------- */
+const V={};
+V.home=()=>{const [lr,ll]=lastLabel(),mi=missed().length,td=TUT.filter(q=>S.tut[q.n]&&S.tut[q.n].d).length,last=S.hist[S.hist.length-1],m=S.mock;
+ view.innerHTML=`<section class="card hero"><h1>Hi love, let’s ace Education Statistics.</h1><p>Seven chapters, every exercise solved, and practice that remembers where you stopped. Everything saves on this phone. You’ve got this ♡</p>
+ <div class="cta"><a class="pri" href="#${lr}">Continue studying<small>${esc(ll)}</small></a><a href="#practice">Practise questions<small>${MCQ.length} MCQs · ${mi?mi+' to retry':'filter by chapter or type'}</small></a><a href="#mock">Take a mock test<small>${m&&!m.done?'In progress · <span data-tl></span>':MOCK_N+' questions · '+MOCK_MIN+' min'}${last&&!(m&&!m.done)?` · last ${last.s}/${MOCK_N}`:''}</small></a></div></section>
+ <div class="quick"><button class="qk" data-act="gotopic" data-v="sel"><b>Which test?</b><span>3-question test selector</span></button><button class="qk" data-act="gotopic" data-v="key"><b>Key contrasts</b><span>statistic vs parameter · SD vs SE · p vs importance</span></button></div>
+ <h2 style="margin:22px 2px 4px">Chapters</h2><p class="sub" style="margin-top:2px">Bar = MCQs you last answered correctly. Tap a chapter to review it.</p>
+ <div class="tgrid">${TOPICS.map(t=>{const qs=MCQ.filter(q=>q.t===t.id),r=qs.filter(q=>S.stats[q.id]&&S.stats[q.id].last).length;return `<button class="tc" data-t="${t.id}" data-act="gotopic" data-v="${t.id}"><b>${esc(t.name)}</b><span>${r}/${qs.length} MCQs right · ${TUT.filter(x=>x.t===t.id).length} solved problems</span><div class="bar" aria-hidden="true"><i style="width:${pct(r,qs.length)}%"></i></div></button>`}).join('')}</div>
+ ${mi?`<div class="row"><button class="btn" data-act="retrymissed">Retry ${mi} missed question${mi>1?'s':''}</button></div>`:''}
+ <section class="card plan"><h2>Your study plan</h2>${planHtml()}<p class="src" style="margin-top:10px">Worked solutions done: ${td}/${TUT.length}</p></section>
+ <p class="foot">Written from Salmin Hilary, <i>Education Statistics and Data Analysis</i>. Page numbers are PDF viewer pages.<br><button class="link" data-act="reset">Reset all progress</button></p>`;tick()};
+
+V.review=()=>{const t=S.rt;S.last='review';save();
+ const chips=`<div class="chips" role="group" aria-label="Chapter">${TOPICS.map(x=>`<button class="chip" data-t="${x.id}" data-act="rtopic" data-v="${x.id}" aria-pressed="${x.id===t}">${esc(x.short)}</button>`).join('')}<button class="chip" data-act="rtopic" data-v="sel" aria-pressed="${t==='sel'}">Which test?</button><button class="chip" data-act="rtopic" data-v="key" aria-pressed="${t==='key'}">Key contrasts</button></div>`;
+ const head=`<h1>Review</h1><p class="sub">Skim the summary, open the formula panel, then check yourself with the recall questions.</p>${chips}`;
+ if(t==='sel'){view.innerHTML=head+selectorHtml();return}
+ if(t==='key'){view.innerHTML=head+contrastHtml();initFigs();return}
+ const R=REVIEW[t],T0=TN[t];
+ view.innerHTML=head+`<div data-t="${t}"><section class="card tint thead"><h2>${esc(T0.name)}</h2><p>Chapter ${t.slice(1)} · ${esc(T0.pages)}</p></section>
+ <details class="sec" open><summary>Summary <small>${R.summary.length} key ideas</small></summary><div class="sb">${R.summary.map(([h,p,r])=>`<div class="pt"><h4>${h}<span class="ref">${r}</span></h4><p>${p}</p></div>`).join('')}</div></details>
+ <details class="sec" open><summary>Diagrams <small>${R.figs.length}</small></summary><div class="sb">${R.figs.map(k=>fig(k,FIGCAP[k])).join('')}</div></details>
+ ${R.formulas.length?`<details class="sec"><summary>Formula panel <small>${R.formulas.length}</small></summary><div class="sb">${R.formulas.map(f=>`<div class="fc"><div class="fn"><span>${f.n}</span><span class="ref">${f.ref}</span></div><div class="fx">${f.f}</div><table class="sym"><tbody>${f.d.map(([s,m,u])=>`<tr><td>${s}</td><td>${m}</td><td>${u}</td></tr>`).join('')}</tbody></table><p class="nt">${f.note}</p></div>`).join('')}</div></details>`:''}
+ <details class="sec"><summary>Worked example</summary><div class="sb"><div class="ex"><p style="margin:0 0 4px"><b>${R.example.title}</b> <span class="ref">${R.example.ref}</span></p><p style="margin:0 0 8px">${R.example.q}</p>${steps(R.example.steps)}</div></div></details>
+ <details class="sec"><summary>Common mistakes <small>${R.mistakes.length}</small></summary><div class="sb"><ul class="mis">${R.mistakes.map(m=>`<li>${m}</li>`).join('')}</ul></div></details>
+ <details class="sec"><summary>Recall check <small>${R.recall.length} quick questions</small></summary><div class="sb">${R.recall.map(([q,a])=>`<details class="rc"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></details></div>
+ <details class="sec"><summary>Book notes &amp; corrections <small>${FLAGS.length}</small></summary><div class="sb">${FLAGS.map(([s,i,u])=>`<div class="flag"><b>${s}</b><p>${i}</p><p class="src">${u}</p></div>`).join('')}</div></details>`;
+ initFigs()};
+
+V.practice=()=>{if(!S.prac)startPrac({});const p=S.prac,ids=p.set;S.last='practice';save();
+ const cnt=(t,ty)=>MCQ.filter(q=>(t==='all'||q.t===t)&&(ty==='all'||q.ty===ty)).length,mi=missed().length;
+ let h=`<h1>MCQ Practice</h1><p class="sub">Pick a chapter or question type, answer, then check. The explanation and source appear after you submit.</p>
+ <div class="lbl">Chapter</div><div class="chips" role="group" aria-label="Chapter"><button class="chip" data-act="ptopic" data-v="all" aria-pressed="${!p.label&&p.topic==='all'}">All <span class="n">${cnt('all',p.label?'all':p.type)}</span></button>${TOPICS.map(t=>`<button class="chip" data-t="${t.id}" data-act="ptopic" data-v="${t.id}" aria-pressed="${!p.label&&p.topic===t.id}">${esc(t.short)} <span class="n">${cnt(t.id,p.label?'all':p.type)}</span></button>`).join('')}</div>
+ <div class="lbl">Question type</div><div class="chips" role="group" aria-label="Question type">${['all',...TYPES].map(t=>`<button class="chip" data-act="ptype" data-v="${t}" aria-pressed="${!p.label&&p.type===t}">${t==='all'?'All types':t}</button>`).join('')}</div>
+ <div class="chips"><button class="chip" data-act="pmissed" aria-pressed="${p.label==='My mistakes'}">My mistakes (${mi})</button><button class="chip" data-act="psaved" aria-pressed="${p.label==='Saved questions'}">Saved (${S.bm.length})</button></div>
+ <label class="tog"><input type="checkbox" id="shuf" ${p.shuffle?'checked':''}> Shuffle answer options</label>`;
+ if(p.label)h+=`<div class="banner"><span>${esc(p.label)} · ${ids.length} question${ids.length===1?'':'s'}</span><button data-act="pclear">Back to all</button></div>`;
+ if(!ids.length){view.innerHTML=h+`<div class="card empty">${p.label==='My mistakes'?'No missed questions right now. Nice work ♡':p.label==='Saved questions'?'Tap ☆ Save on any question to keep it here.':'No questions match this filter.'}</div>`;bindShuf();return}
+ const right=ids.filter(id=>p.done[id]&&p.pick[id]===byId[id].a).length,dn=ids.filter(id=>p.done[id]).length;
+ if(p.idx>=ids.length){const wrong=ids.filter(id=>p.done[id]&&p.pick[id]!==byId[id].a),skip=ids.filter(id=>!p.done[id]);
+  view.innerHTML=h+`<section class="card"><h2>Set complete ♡</h2><div class="score" style="margin-top:12px"><span class="big2">${right}/${ids.length}</span><span>${dn} answered · ${wrong.length} wrong · ${skip.length} skipped</span></div><div class="row">${wrong.length+skip.length?`<button class="pri big" data-act="pretry">Retry ${wrong.length+skip.length} missed or skipped</button>`:''}<button class="big" data-act="prestart">Start this set again</button></div></section>`;bindShuf();return}
+ const id=ids[p.idx],q=byId[id],o=ord(p,id),done=!!p.done[id],pk=p.pick[id],bm=S.bm.includes(id);
+ h+=`<section class="card" id="qc" data-t="${q.t}"><div class="meta"><span>Question ${p.idx+1} of ${ids.length}</span><span>${right} correct</span></div><div class="bar" aria-hidden="true"><i style="width:${pct(dn,ids.length)}%"></i></div>
+ <div class="qh" style="margin-top:14px">${qhead(q,`<span class="tag">${q.id}</span>`)}<button class="bm" data-act="bm" data-v="${id}" aria-pressed="${bm}">${bm?'★ Saved':'☆ Save'}</button></div>
+ ${q.tbl||''}<p class="qtext">${esc(q.q)}</p>${opts(q,o,pk,done,'ppick')}`;
+ if(done){const ok=pk===q.a;h+=`<div class="fb ${ok?'good':'bad'}" role="status" tabindex="-1" id="fb"><b>${ok?'✓ Correct!':'✗ Not quite.'}</b>The answer is <b>${ABCD[o.indexOf(q.a)]}. ${esc(q.o[q.a])}</b>${explain(q)}</div>`}
+ h+=`<div class="row"><button data-act="pprev" ${p.idx?'':'disabled'}>Previous</button>${done?`<button class="pri" data-act="pnext">${p.idx+1<ids.length?'Next question':'See results'}</button>`:`<button data-act="pnext">Skip</button><button class="pri" data-act="psubmit" ${pk!=null?'':'disabled'} style="flex-basis:100%">Check answer</button>`}</div></section>`;
+ view.innerHTML=h;bindShuf()};
+function bindShuf(){const e=document.getElementById('shuf');if(e)e.onchange=()=>{const p=S.prac;p.shuffle=e.checked;Object.keys(p.ord).forEach(k=>{if(!p.done[k])delete p.ord[k]});save();render()}}
+
+V.solutions=()=>{const f=S.tutF||'all';S.last='solutions';save();const td=TUT.filter(q=>S.tut[q.n]&&S.tut[q.n].d).length,nSA=TUT.filter(q=>q.kind==='SA').length;
+ const shown=TUT.filter(q=>f==='all'||(f==='todo'?!(S.tut[q.n]&&S.tut[q.n].d):f==='SA'||f==='EX'?q.kind===f:q.t===f));
+ view.innerHTML=`<h1>Worked Solutions</h1><p class="sub">All ${nSA} self-assessment and exercise questions in the book’s numbering, plus ${TUT.length-nSA} worked examples from the chapters. Try each on paper, use the hint if you’re stuck, then reveal the solution.</p>
+ <div class="meta"><span>${td} of ${TUT.length} marked done</span><span>${pct(td,TUT.length)}%</span></div><div class="bar"><i style="width:${pct(td,TUT.length)}%"></i></div>
+ <div class="chips" style="margin-top:12px" role="group" aria-label="Filter"><button class="chip" data-act="tfilter" data-v="all" aria-pressed="${f==='all'}">All</button><button class="chip" data-act="tfilter" data-v="SA" aria-pressed="${f==='SA'}">Book exercises</button><button class="chip" data-act="tfilter" data-v="EX" aria-pressed="${f==='EX'}">Book examples</button><button class="chip" data-act="tfilter" data-v="todo" aria-pressed="${f==='todo'}">Not done</button></div>
+ <div class="chips" role="group" aria-label="Chapter">${TOPICS.map(t=>`<button class="chip" data-t="${t.id}" data-act="tfilter" data-v="${t.id}" aria-pressed="${f===t.id}">${esc(t.short)}</button>`).join('')}</div>
+ ${shown.length?'':'<div class="card empty">All done in this filter ♡</div>'}
+ ${shown.map(q=>{const st=S.tut[q.n]||{};return `<article class="card tq" data-t="${q.t}" id="tq${q.n.replace(/\W/g,'')}"><div class="tqh"><span class="qn">${q.n}</span><div><h3>${esc(q.title)}</h3><div class="tags" style="margin:6px 0 0"><span class="tag" data-t="${q.t}">${esc(TN[q.t].short)}</span><span class="tag">${q.kind==='SA'?'Book exercise':'Book example'}</span><span class="ref">${q.page}</span>${st.d?'<span class="tag ok">✓ Done</span>':''}</div></div></div>
+ <p class="stem">${q.stem}</p>${q.given?`<div class="given">${q.given}</div>`:''}${fig(q.fig,FIGCAP[q.fig])}
+ <ol class="parts">${q.parts.map(p=>`<li><div class="pq"><span class="pl">(${p.l})</span><span>${p.q}</span></div>${st.h?`<div class="hint">${p.h}</div>`:''}${st.s?`<div class="sol">${Array.isArray(p.s)?steps(p.s):p.s}</div>`:''}</li>`).join('')}</ol>
+ <div class="row"><button data-act="thint" data-n="${q.n}" aria-pressed="${!!st.h}">${st.h?'Hide hint':'Show hint'}</button><button class="${st.s?'':'pri'}" data-act="tsol" data-n="${q.n}" aria-pressed="${!!st.s}">${st.s?'Hide solution':'Reveal full solution'}</button><button data-act="tdone" data-n="${q.n}" aria-pressed="${!!st.d}">${st.d?'✓ Done':'Mark as done'}</button></div></article>`}).join('')}`;
+ initFigs()};
+
+V.mock=()=>{const m=S.mock;if(m&&!m.done){S.last='mock';save()}
+ if(!m){const last=S.hist.slice(-3).reverse();view.innerHTML=`<h1>Mock Test</h1><p class="sub">${MOCK_N} different questions covering all seven chapters (${TOPICS.map(t=>MOCKN[t.id]).join(' + ')} by chapter). Skip and come back to any question. Answers stay hidden until you submit.</p>
+  <section class="card"><label class="tog"><input type="checkbox" id="timed" checked> Use a ${MOCK_MIN}-minute timer</label><p class="src" style="margin:4px 0 0">Untick to go untimed. The timer keeps running if you close the page and submits automatically at 0:00.</p><div class="row"><button class="pri big" data-act="mstart">Start mock test</button></div></section>
+  ${last.length?`<section class="card"><h2>Recent scores</h2>${last.map(x=>`<div class="tb"><div class="meta"><span>${new Date(x.t).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})}</span><span>${x.s}/${MOCK_N}</span></div><div class="bar"><i style="width:${pct(x.s,MOCK_N)}%"></i></div></div>`).join('')}</section>`:''}`;return}
+ if(m.done)return mockResults(m);
+ const id=m.ids[m.idx],q=byId[id],na=m.ids.filter(i=>m.ans[i]!=null).length;
+ view.innerHTML=`<div class="mbar"><span class="timer" id="tmr">${m.timed?fmt(m.endAt-Date.now()):'Untimed'}</span><span class="cnt">${na}/${MOCK_N} answered</span><button class="pri" data-act="msubmit">Submit</button></div>
+ <section class="card" data-t="${q.t}"><div class="qh">${qhead(q,`<span class="tag">Question ${m.idx+1} of ${MOCK_N}</span>`)}<button class="bm" data-act="mflag" aria-pressed="${!!m.flag[id]}">${m.flag[id]?'⚑ Flagged':'⚐ Flag'}</button></div>
+ ${q.tbl||''}<p class="qtext">${esc(q.q)}</p>${opts(q,mo(m,id),m.ans[id],false,'mpick')}
+ ${m.ans[id]!=null?`<button class="link" data-act="mclear" style="margin-top:8px">Clear my answer</button>`:''}
+ <div class="row"><button data-act="mprev" ${m.idx?'':'disabled'}>Previous</button>${m.idx<MOCK_N-1?`<button class="pri" data-act="mnext">${m.ans[id]!=null?'Next':'Skip for now'}</button>`:`<button class="pri" data-act="msubmit">Review &amp; submit</button>`}</div></section>
+ <details class="sec" open><summary>All questions <small>tap a number to jump</small></summary><div class="sb"><div class="grid">${m.ids.map((x,i)=>`<button class="nb ${m.ans[x]!=null?'a':''} ${m.flag[x]?'f':''} ${i===m.idx?'cur':''}" data-act="mgo" data-i="${i}" aria-label="Question ${i+1}, ${m.ans[x]!=null?'answered':'not answered'}${m.flag[x]?', flagged':''}" ${i===m.idx?'aria-current="true"':''}>${i+1}</button>`).join('')}</div><p class="legend">Blue = answered · orange dot = flagged · dark outline = current</p></div></details>`;tick()};
+
+const mo=(m,id)=>(m.ord&&m.ord[id])||[0,1,2,3];
+function mockResults(m){const st=id=>m.ans[id]==null?'skip':m.ans[id]===byId[id].a?'right':'wrong';
+ const s=m.ids.filter(id=>st(id)==='right').length,miss=m.ids.filter(id=>st(id)!=='right'),f=m.view||'missed',list=m.ids.map((id,i)=>[id,i]).filter(([id])=>f==='all'||st(id)!=='right');
+ const used=Math.min(m.finished-m.start,m.timed?MOCK_MIN*60e3:Infinity);
+ view.innerHTML=`<h1>Mock results</h1>${m.auto?`<div class="banner" role="status">Time’s up! Your answers were submitted automatically.</div>`:''}
+ <section class="card"><div class="score"><span class="big2">${s}/${MOCK_N}</span><span><b style="font-size:20px">${pct(s,MOCK_N)}%</b><br>${miss.filter(id=>st(id)==='wrong').length} wrong · ${miss.filter(id=>st(id)==='skip').length} skipped · ${fmt(used)} used</span></div>
+ <h3 style="margin-top:18px">By chapter</h3>${TOPICS.map(t=>{const qs=m.ids.filter(id=>byId[id].t===t.id),r=qs.filter(id=>st(id)==='right').length;return `<div class="tb" data-t="${t.id}"><div class="meta"><span>${esc(t.short)}</span><span>${r}/${qs.length}</span></div><div class="bar"><i style="width:${pct(r,qs.length)}%"></i></div></div>`}).join('')}
+ <div class="row">${miss.length?`<button class="pri big" data-act="mretry">Retry ${miss.length} missed &amp; skipped</button>`:''}<button class="big" data-act="mnew">Take a new mock</button></div></section>
+ <section class="card"><h2>Answers &amp; explanations</h2><div class="chips" style="margin-top:10px"><button class="chip" data-act="mview" data-v="missed" aria-pressed="${f==='missed'}">Missed &amp; skipped (${miss.length})</button><button class="chip" data-act="mview" data-v="all" aria-pressed="${f==='all'}">All ${MOCK_N}</button></div>
+ ${list.length?list.map(([id,i])=>{const q=byId[id],k=st(id);return `<article class="rv ${k}"><p><span class="badge">${k==='right'?'✓ Correct':k==='wrong'?'✗ Wrong':'— Skipped'}</span><b>Q${i+1}</b> · ${esc(TN[q.t].short)}</p>${q.tbl||''}<p class="qq">${esc(q.q)}</p>${m.ans[id]!=null&&k!=='right'?`<p>Your answer: ${ABCD[mo(m,id).indexOf(m.ans[id])]}. ${esc(q.o[m.ans[id]])}</p>`:''}<p><b>Correct: ${ABCD[mo(m,id).indexOf(q.a)]}. ${esc(q.o[q.a])}</b></p>${explain(q)}</article>`}).join(''):'<p class="empty">Perfect score! ♡</p>'}</section>`}
+
+function initFigs(){view.querySelectorAll('[data-fig=sdse]').forEach(initSdse)}
+
+/* ---------- actions ---------- */
+function newMock(timed){const ids=[];TOPICS.forEach(t=>ids.push(...shuf(MCQ.filter(q=>q.t===t.id).map(q=>q.id)).slice(0,MOCKN[t.id])));const now=Date.now();S.mock={ids:shuf(ids),ord:Object.fromEntries(ids.map(id=>[id,shuf([0,1,2,3])])),ans:{},flag:{},idx:0,timed,start:now,endAt:timed?now+MOCK_MIN*60e3:0,done:false};save()}
+function finishMock(auto){const m=S.mock;if(!m||m.done)return;m.done=true;m.auto=!!auto;m.finished=auto&&m.timed?m.endAt:Date.now();m.view='missed';
+ m.ids.forEach(id=>{if(m.ans[id]!=null)record(id,m.ans[id]===byId[id].a)});S.hist.push({t:m.finished,s:m.ids.filter(id=>m.ans[id]===byId[id].a).length});save()}
+const tutSt=n=>S.tut[n]||(S.tut[n]={});
+const A={
+ gotopic:(b,e)=>{e.preventDefault();S.rt=b.dataset.v;save();location.hash==='#review'?render():location.hash='review'},
+ rtopic:b=>{S.rt=b.dataset.v;save();render()},
+ sel:b=>{S.sel[b.dataset.k]=b.dataset.v;save();render()},
+ chicell:b=>chiCell(+b.dataset.i,+b.dataset.j,b.closest('.chi')),
+ retrymissed:()=>{startPrac({ids:missed(),label:'My mistakes'});location.hash='practice'},
+ ptopic:b=>{startPrac({topic:b.dataset.v,type:S.prac.label?'all':S.prac.type});render()},
+ ptype:b=>{startPrac({topic:S.prac.label?'all':S.prac.topic,type:b.dataset.v});render()},
+ pmissed:()=>{startPrac({ids:missed(),label:'My mistakes'});render()},
+ psaved:()=>{startPrac({ids:S.bm.filter(i=>byId[i]),label:'Saved questions'});render()},
+ pclear:()=>{startPrac({});render()},
+ ppick:b=>{const p=S.prac,id=p.set[p.idx];if(p.done[id])return;p.pick[id]=+b.dataset.k;save();render()},
+ psubmit:()=>{const p=S.prac,id=p.set[p.idx];if(p.pick[id]==null||p.done[id])return;p.done[id]=true;record(id,p.pick[id]===byId[id].a);save();render();const f=document.getElementById('fb');if(f){f.focus({preventScroll:true});f.scrollIntoView({behavior:'smooth',block:'nearest'})}},
+ pnext:()=>{S.prac.idx++;save();render();topOf('qc')},
+ pprev:()=>{if(S.prac.idx>0){S.prac.idx--;save();render();topOf('qc')}},
+ prestart:()=>{const p=S.prac;p.idx=0;p.pick={};p.done={};p.ord={};save();render()},
+ pretry:()=>{const p=S.prac;startPrac({ids:p.set.filter(id=>!p.done[id]||p.pick[id]!==byId[id].a),label:'Retry: missed & skipped'});render()},
+ bm:b=>{const id=b.dataset.v,i=S.bm.indexOf(id);i<0?S.bm.push(id):S.bm.splice(i,1);save();render()},
+ tfilter:b=>{S.tutF=b.dataset.v;save();render()},
+ thint:b=>{const s=tutSt(b.dataset.n);s.h=!s.h;save();render()},
+ tsol:b=>{const s=tutSt(b.dataset.n);s.s=!s.s;save();render()},
+ tdone:b=>{const s=tutSt(b.dataset.n);s.d=!s.d;save();render()},
+ mstart:()=>{newMock(document.getElementById('timed').checked);render();scrollTo(0,0)},
+ mpick:b=>{const m=S.mock;m.ans[m.ids[m.idx]]=+b.dataset.k;save();render()},
+ mclear:()=>{const m=S.mock;delete m.ans[m.ids[m.idx]];save();render()},
+ mflag:()=>{const m=S.mock,id=m.ids[m.idx];m.flag[id]=!m.flag[id];save();render()},
+ mprev:()=>{S.mock.idx--;save();render();scrollTo(0,0)},
+ mnext:()=>{S.mock.idx++;save();render();scrollTo(0,0)},
+ mgo:b=>{S.mock.idx=+b.dataset.i;save();render();scrollTo({top:0,behavior:'smooth'})},
+ msubmit:()=>{const m=S.mock,un=m.ids.filter(id=>m.ans[id]==null).length,fl=m.ids.filter(id=>m.flag[id]).length;
+  ask('Submit your mock?',`${un?`You have <b>${un} unanswered</b> question${un>1?'s':''}; they’ll count as skipped. `:`All ${MOCK_N} answered. `}${fl?`${fl} still flagged. `:''}You can’t change answers after submitting.`,'Submit now',()=>{finishMock(false);render();scrollTo(0,0)},'Keep working')},
+ mview:b=>{S.mock.view=b.dataset.v;save();render()},
+ mretry:()=>{const m=S.mock;startPrac({ids:m.ids.filter(id=>m.ans[id]!==byId[id].a),label:'Mock retry: missed & skipped'});location.hash='practice'},
+ mnew:()=>{S.mock=null;save();render();scrollTo(0,0)},
+ reset:()=>ask('Reset all progress?','This permanently clears every answer, bookmark, plan tick, solution and mock on this device. It cannot be undone.','Yes, reset',()=>{S=def();save();toast('Progress cleared. Fresh start ♡');location.hash='home';render()})};
+function topOf(id){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<70)e.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&A[b.dataset.act])A[b.dataset.act](b,e)});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.plan;if(k){S.plan[k]=e.target.checked;save();e.target.closest('label').classList.toggle('dn',e.target.checked)}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-selq]')){S.selq=e.target.value;save();const L=view.querySelector('[data-sellist]');if(L)L.innerHTML=selList(S.selq)}});
+document.addEventListener('keydown',e=>{if(!modal.hidden){if(e.key==='Escape')closeModal();return}
+ if(e.target.matches('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
+ const r=route(),k=e.key.toLowerCase();let i='1234'.indexOf(k);if(i<0)i='abcd'.indexOf(k);if(k.length!==1)i=-1;const onBody=e.target===document.body;
+ if(r==='practice'&&S.prac&&S.prac.idx<S.prac.set.length){const p=S.prac,id=p.set[p.idx];
+  if(i>=0&&!p.done[id]){p.pick[id]=ord(p,id)[i];save();render()}else if(e.key==='Enter'&&onBody){p.done[id]?A.pnext():A.psubmit()}else if(e.key==='ArrowRight'&&onBody)A.pnext();else if(e.key==='ArrowLeft'&&onBody)A.pprev()}
+ else if(r==='mock'&&S.mock&&!S.mock.done){const m=S.mock;if(i>=0){const id=m.ids[m.idx];m.ans[id]=mo(m,id)[i];save();render()}else if(e.key==='ArrowRight'&&onBody&&m.idx<MOCK_N-1)A.mnext();else if(e.key==='ArrowLeft'&&onBody&&m.idx>0)A.mprev()}});
+
+/* ---------- timer & router ---------- */
+function tick(){const m=S.mock,hm=document.getElementById('hm');if(!m||m.done){hm.innerHTML='';return}
+ if(m.timed&&Date.now()>=m.endAt){finishMock(true);closeModal();hm.innerHTML='';if(route()==='mock')render();else toast("Mock time’s up. Answers submitted; see Mock Test for results.");return}
+ const left=m.timed?fmt(m.endAt-Date.now()):'';const el=document.getElementById('tmr');
+ if(el&&m.timed){el.textContent=left;el.classList.toggle('low',m.endAt-Date.now()<5*60e3)}
+ document.querySelectorAll('[data-tl]').forEach(x=>x.textContent=m.timed?left+' left':'untimed');
+ hm.innerHTML=route()==='mock'?'':`<a class="pill" href="#mock">Mock${m.timed?' · '+left:' in progress'}</a>`}
+setInterval(tick,1000);
+const ROUTES=['home','review','practice','solutions','mock'];
+const route=()=>{const r=location.hash.slice(1);return ROUTES.includes(r)?r:'home'};
+function render(){const r=route(),ae=document.activeElement;let sel=null;
+ if(ae&&ae.dataset&&ae.dataset.act&&view.contains(ae))sel=['act','k','i','j','n','v'].filter(x=>ae.dataset[x]!=null).map(x=>`[data-${x}="${CSS.escape(ae.dataset[x])}"]`).join('');
+ document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===r?'page':'false'));
+ V[r]();tick();if(sel){const n=view.querySelector(sel);if(n&&!n.disabled)n.focus({preventScroll:true})}}
+addEventListener('hashchange',()=>{closeModal();render();scrollTo(0,0)});
+tick();render();
+
+}
+</script>
+</body></html>
